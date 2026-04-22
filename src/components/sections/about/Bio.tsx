@@ -41,10 +41,10 @@ export function Bio() {
               <div className="flex items-center gap-3 text-sm">
                 <Mail className="w-4 h-4 text-indigo-500 shrink-0" />
                 <a
-                  href="mailto:hello@abidshahzad.dev"
+                  href="mailto:abidshahzid42@gmail.com"
                   className="text-slate-600 dark:text-slate-400 hover:text-indigo-500 transition-colors"
                 >
-                  hello@abidshahzad.dev
+                  abidshahzid42@gmail.com
                 </a>
               </div>
             </div>
@@ -69,35 +69,37 @@ export function Bio() {
           >
             <span className="inline-flex items-center gap-2 text-xs font-semibold tracking-widest uppercase text-indigo-600 dark:text-indigo-400 bg-indigo-500/10 px-3 py-1.5 rounded-full mb-4">
               <span className="w-1.5 h-1.5 rounded-full bg-indigo-500" />
-              About Me
+              About
             </span>
             <h1 className="text-4xl md:text-5xl font-bold text-slate-900 dark:text-white mb-6 leading-tight">
-              I build{' '}
-              <span className="gradient-text">fast, beautiful</span>
-              <br /> web experiences
+              I solve problems
+              <br />
+              <span className="gradient-text">through code.</span>
             </h1>
 
             <div className="space-y-4 text-slate-600 dark:text-slate-400 leading-relaxed">
               <p>
-                I'm <strong className="text-slate-900 dark:text-white">Abid Shahzad</strong>, a frontend developer based in Pakistan with 4.5+ years of experience building production-grade websites and web applications. I specialize in modern JavaScript frameworks — particularly <strong className="text-slate-800 dark:text-slate-200">Next.js</strong> and <strong className="text-slate-800 dark:text-slate-200">React</strong> — alongside deep expertise in <strong className="text-slate-800 dark:text-slate-200">WordPress</strong> and <strong className="text-slate-800 dark:text-slate-200">Drupal</strong>.
+                I&apos;m <strong className="text-slate-900 dark:text-white font-semibold">Abid Shahzad</strong> — a frontend developer with 4.5+ years building production-grade applications for startups, agencies, and enterprise clients.
+                I work in <strong className="text-slate-800 dark:text-slate-200">Next.js</strong>, <strong className="text-slate-800 dark:text-slate-200">React</strong>,{' '}
+                <strong className="text-slate-800 dark:text-slate-200">WordPress</strong>, and <strong className="text-slate-800 dark:text-slate-200">Drupal</strong>.
               </p>
               <p>
-                My work spans across industries: from building enterprise Drupal portals serving thousands of users to crafting high-converting WooCommerce stores, to architecting modern SaaS dashboards with real-time data visualization.
+                I&apos;ve rebuilt a WooCommerce store that was losing rankings (LCP 8s → 1.4s, Lighthouse 31 → 94, organic traffic +38%), built a SaaS dashboard that replaced 2-hour daily manual reporting with a 10-second query, and delivered a Drupal intranet on time for 5,000+ users across 12 countries.
               </p>
               <p>
-                I believe great frontend work sits at the intersection of engineering excellence and design sensibility. Every project I take on is optimized for performance (Lighthouse 90+), accessibility (WCAG 2.1), and long-term maintainability.
+                I write TypeScript-first, test what matters, and ship code that the next developer can actually understand. Every engagement includes performance baselines, accessibility checks, and a handoff that doesn&apos;t leave you stranded.
               </p>
               <p>
-                Outside of client work, I contribute to open-source projects and enjoy sharing knowledge with the developer community through writing and mentoring.
+                I&apos;m based in Pakistan and work remote-first with clients worldwide. If your project needs someone who asks the right questions before writing a single line — let&apos;s talk.
               </p>
             </div>
 
             {/* Key numbers */}
-            <div className="grid grid-cols-3 gap-6 mt-10">
+            <div className="grid grid-cols-3 gap-4 mt-10">
               {[
                 { value: '4.5+', label: 'Years of Experience' },
                 { value: '50+', label: 'Projects Delivered' },
-                { value: '30+', label: 'Happy Clients' },
+                { value: '30+', label: 'Clients Worldwide' },
               ].map(({ value, label }) => (
                 <div key={label} className="glass rounded-xl p-4 text-center">
                   <div className="text-2xl font-bold gradient-text">{value}</div>

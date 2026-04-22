@@ -12,7 +12,20 @@ export interface Project {
   screenshots?: string[];
   problem?: string;
   solution?: string;
+  result?: string;          // measurable outcome
+  impact?: string[];        // bullet-point wins
   features?: string[];
+}
+
+export interface Testimonial {
+  id: string;
+  name: string;
+  role: string;
+  company: string;
+  avatar?: string;
+  initials: string;
+  quote: string;
+  result?: string;
 }
 
 export type ProjectCategory =

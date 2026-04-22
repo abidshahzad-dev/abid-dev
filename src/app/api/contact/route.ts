@@ -80,7 +80,7 @@ export async function POST(request: NextRequest) {
 
       await transporter.sendMail({
         from: `"Portfolio Contact" <${process.env.SMTP_USER}>`,
-        to: process.env.CONTACT_EMAIL ?? 'hello@abidshahzad.dev',
+        to: process.env.CONTACT_EMAIL ?? 'abidshahzid42@gmail.com',
         replyTo: email,
         subject: `[Portfolio] ${safeSubject}`,
         text: `Name: ${safeName}\nEmail: ${email}\nBudget: ${safeBudget}\n\n${safeMessage}`,

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { ArrowLeft, ExternalLink, CheckCircle2 } from 'lucide-react';
+import { ArrowLeft, ExternalLink, CheckCircle2, TrendingUp } from 'lucide-react';
 import { FaGithub } from 'react-icons/fa';
 import { projects } from '@/lib/data/projects';
 import { Badge } from '@/components/ui/Badge';
@@ -38,7 +38,7 @@ export default async function ProjectDetailPage({ params }: Props) {
   if (!project) notFound();
 
   return (
-    <article className="min-h-screen bg-white dark:bg-[#050816] pt-24 pb-20">
+    <article className="min-h-screen bg-white dark:bg-bg-primary pt-24 pb-20">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Back */}
         <Link
@@ -46,7 +46,7 @@ export default async function ProjectDetailPage({ params }: Props) {
           className="inline-flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400 hover:text-indigo-500 dark:hover:text-indigo-400 mb-8 transition-colors group"
         >
           <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
-          All Projects
+          All Case Studies
         </Link>
 
         {/* Header */}
@@ -57,7 +57,7 @@ export default async function ProjectDetailPage({ params }: Props) {
             </Badge>
             {project.featured && <Badge variant="amber">Featured</Badge>}
           </div>
-          <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 dark:text-white mb-4">
+          <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 dark:text-white mb-4 leading-tight">
             {project.title}
           </h1>
           <p className="text-lg text-slate-600 dark:text-slate-400 leading-relaxed">
@@ -71,7 +71,7 @@ export default async function ProjectDetailPage({ params }: Props) {
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-gradient-to-r from-indigo-600 to-purple-600 rounded-xl hover:from-indigo-500 hover:to-purple-500 transition-all shadow-lg"
+                className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-linear-to-r from-indigo-600 to-purple-600 rounded-xl hover:from-indigo-500 hover:to-purple-500 transition-all shadow-lg"
               >
                 <ExternalLink className="w-4 h-4" />
                 Live Demo
@@ -92,9 +92,9 @@ export default async function ProjectDetailPage({ params }: Props) {
         </div>
 
         {/* Hero image placeholder */}
-        <div className="w-full h-72 md:h-96 rounded-2xl bg-gradient-to-br from-indigo-900/40 via-purple-900/30 to-slate-900/50 border border-white/10 flex items-center justify-center mb-12 overflow-hidden relative">
+        <div className="w-full h-72 md:h-80 rounded-2xl bg-linear-to-br from-indigo-900/40 via-purple-900/30 to-slate-900/50 border border-white/10 flex items-center justify-center mb-12 overflow-hidden relative">
           <div className="text-6xl font-black text-white/10">{project.title.charAt(0)}</div>
-          <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
+          <div className="absolute inset-0 bg-linear-to-t from-black/30 to-transparent" />
         </div>
 
         {/* Body */}
@@ -122,6 +122,22 @@ export default async function ProjectDetailPage({ params }: Props) {
               </section>
             )}
 
+            {project.impact && project.impact.length > 0 && (
+              <section>
+                <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-4">
+                  Results
+                </h2>
+                <ul className="space-y-2.5">
+                  {project.impact.map((item) => (
+                    <li key={item} className="flex items-start gap-3 text-slate-700 dark:text-slate-300">
+                      <TrendingUp className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+
             {project.features && (
               <section>
                 <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-4">
@@ -141,8 +157,19 @@ export default async function ProjectDetailPage({ params }: Props) {
 
           {/* Sidebar */}
           <aside className="space-y-6">
+            {project.result && (
+              <div className="glass rounded-2xl p-5 border-green-500/20 bg-green-500/5">
+                <h3 className="text-xs font-bold tracking-widest uppercase text-green-600 dark:text-green-400 mb-2">
+                  Bottom Line
+                </h3>
+                <p className="text-sm text-slate-700 dark:text-slate-300 font-medium leading-snug">
+                  {project.result}
+                </p>
+              </div>
+            )}
+
             <div className="glass rounded-2xl p-5">
-              <h3 className="text-sm font-bold tracking-widest uppercase text-slate-500 dark:text-slate-500 mb-4">
+              <h3 className="text-xs font-bold tracking-widest uppercase text-slate-500 dark:text-slate-500 mb-4">
                 Tech Stack
               </h3>
               <div className="flex flex-wrap gap-2">
@@ -158,7 +185,7 @@ export default async function ProjectDetailPage({ params }: Props) {
             </div>
 
             <div className="glass rounded-2xl p-5">
-              <h3 className="text-sm font-bold tracking-widest uppercase text-slate-500 dark:text-slate-500 mb-4">
+              <h3 className="text-xs font-bold tracking-widest uppercase text-slate-500 dark:text-slate-500 mb-4">
                 Category
               </h3>
               <Badge variant={categoryColors[project.category] || 'indigo'}>
@@ -171,3 +198,4 @@ export default async function ProjectDetailPage({ params }: Props) {
     </article>
   );
 }
+

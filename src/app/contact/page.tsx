@@ -37,8 +37,8 @@ export default function ContactPage() {
                 {
                   icon: Mail,
                   label: 'Email',
-                  value: 'hello@abidshahzad.dev',
-                  href: 'mailto:hello@abidshahzad.dev',
+                  value: 'abidshahzid42@gmail.com',
+                  href: 'mailto:abidshahzid42@gmail.com',
                 },
                 {
                   icon: Clock,

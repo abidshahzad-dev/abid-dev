@@ -2,115 +2,92 @@
 
 import { motion } from 'framer-motion';
 import Link from 'next/link';
-import { ArrowRight, Zap, Globe, Code } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
-const highlights = [
+const wins = [
   {
-    icon: Code,
-    title: 'Clean Code',
-    desc: 'TypeScript-first, well-structured, and maintainable code.',
+    metric: '8.3 s → 1.4 s',
+    context: 'WooCommerce rebuild — LCP cut by 83%',
   },
   {
-    icon: Zap,
-    title: 'High Performance',
-    desc: 'Lighthouse 90+ scores on every project delivered.',
+    metric: '2 hrs → 10 sec',
+    context: 'SaaS dashboard replaced manual CSV exports',
   },
   {
-    icon: Globe,
-    title: 'SEO & Accessibility',
-    desc: 'Built for search engines and all users from day one.',
+    metric: '12 tools → 1',
+    context: 'Drupal intranet unified a 5,000-person org',
+  },
+  {
+    metric: '3 days → 1 hr',
+    context: 'Project app onboarding time slashed',
   },
 ];
 
 export function QuickAbout() {
   return (
-    <section className="section-padding bg-slate-50 dark:bg-[#0d1224]">
+    <section className="section-padding bg-slate-50 dark:bg-bg-secondary">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-          {/* Left: Avatar + decorative */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-20 items-center">
+
+          {/* Left: Proof-board */}
           <motion.div
-            initial={{ opacity: 0, x: -40 }}
+            initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="relative flex justify-center"
+            className="grid grid-cols-1 sm:grid-cols-2 gap-4"
           >
-            <div className="relative w-72 h-72 md:w-80 md:h-80">
-              {/* Glow ring */}
-              <div className="absolute inset-0 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 blur-2xl opacity-30 animate-pulse" />
-              {/* Avatar */}
-              <div className="relative w-full h-full rounded-3xl bg-gradient-to-br from-indigo-900/60 via-purple-900/40 to-slate-900/60 border border-white/10 flex items-center justify-center overflow-hidden glass">
-                <div className="text-center">
-                  <div className="text-7xl font-black gradient-text">AS</div>
-                  <div className="text-xs text-slate-500 mt-2 tracking-widest uppercase">Frontend Dev</div>
-                </div>
-              </div>
-              {/* Floating badges */}
+            {wins.map(({ metric, context }, i) => (
               <motion.div
-                animate={{ y: [-4, 4, -4] }}
-                transition={{ repeat: Infinity, duration: 3 }}
-                className="absolute -top-4 -right-4 glass px-3 py-2 rounded-xl text-xs font-semibold text-indigo-400 border border-indigo-500/20"
+                key={metric}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: i * 0.08 }}
+                className="glass rounded-2xl p-5 hover:border-indigo-500/30 transition-colors duration-300"
               >
-                4.5+ Years
+                <div className="text-xl font-black gradient-text mb-1 leading-tight">{metric}</div>
+                <div className="text-xs text-slate-500 dark:text-slate-400 leading-snug">{context}</div>
               </motion.div>
-              <motion.div
-                animate={{ y: [4, -4, 4] }}
-                transition={{ repeat: Infinity, duration: 3.5 }}
-                className="absolute -bottom-4 -left-4 glass px-3 py-2 rounded-xl text-xs font-semibold text-purple-400 border border-purple-500/20"
-              >
-                50+ Projects
-              </motion.div>
-            </div>
+            ))}
           </motion.div>
 
-          {/* Right: Content */}
+          {/* Right: Copy */}
           <motion.div
-            initial={{ opacity: 0, x: 40 }}
+            initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           >
-            <span className="inline-flex items-center gap-2 text-xs font-semibold tracking-widest uppercase text-indigo-600 dark:text-indigo-400 bg-indigo-500/10 px-3 py-1.5 rounded-full mb-4">
+            <span className="inline-flex items-center gap-2 text-xs font-semibold tracking-widest uppercase text-indigo-600 dark:text-indigo-400 bg-indigo-500/10 px-3 py-1.5 rounded-full mb-5">
               <span className="w-1.5 h-1.5 rounded-full bg-indigo-500" />
-              About Me
+              About
             </span>
             <h2 className="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-5 leading-tight">
-              Crafting Digital Experiences{' '}
-              <span className="gradient-text">That Matter</span>
+              I don&apos;t just write code.{' '}
+              <span className="gradient-text">I fix problems.</span>
             </h2>
             <p className="text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
-              I'm <strong className="text-slate-900 dark:text-white">Abid Shahzad</strong>, a frontend developer with 4.5+ years
-              of experience building scalable web solutions. I specialize in modern JavaScript frameworks and CMS platforms —
-              delivering high-performance sites that drive real business results.
+              I&apos;m <strong className="text-slate-900 dark:text-white font-semibold">Abid Shahzad</strong> — a frontend developer with 4.5+ years
+              solving real business problems with Next.js, React, and WordPress. I work with startups
+              and agencies that need code shipped on time, with zero hand-holding.
             </p>
             <p className="text-slate-600 dark:text-slate-400 leading-relaxed mb-8">
-              From enterprise Drupal portals to WooCommerce stores to SaaS dashboards, I bring both technical depth and design sensibility to every project.
+              My work has cut load times by 83%, generated measurable organic traffic gains,
+              and replaced manual workflows entirely. The numbers on the left aren&apos;t estimates — they&apos;re from actual projects.
             </p>
-
-            <div className="space-y-4 mb-8">
-              {highlights.map(({ icon: Icon, title, desc }) => (
-                <div key={title} className="flex items-start gap-3">
-                  <div className="w-9 h-9 rounded-lg bg-indigo-500/10 flex items-center justify-center shrink-0">
-                    <Icon className="w-4 h-4 text-indigo-500" />
-                  </div>
-                  <div>
-                    <p className="text-sm font-semibold text-slate-900 dark:text-white">{title}</p>
-                    <p className="text-sm text-slate-500 dark:text-slate-400">{desc}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-
             <Link
               href="/about"
-              className="inline-flex items-center gap-2 text-sm font-medium text-indigo-600 dark:text-indigo-400 hover:text-indigo-500 transition-colors group"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-500 dark:hover:text-indigo-300 transition-colors group"
             >
-              More About Me
+              Full Story
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </Link>
           </motion.div>
+
         </div>
       </div>
     </section>
   );
 }
+

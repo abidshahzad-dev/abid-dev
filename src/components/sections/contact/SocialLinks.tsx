@@ -25,9 +25,9 @@ const socialLinks = [
   },
   {
     label: 'Email',
-    href: 'mailto:hello@abidshahzad.dev',
+    href: 'mailto:abidshahzid42@gmail.com',
     icon: Mail,
-    desc: 'hello@abidshahzad.dev',
+    desc: 'abidshahzid42@gmail.com',
     color: 'hover:text-indigo-500',
   },
   {

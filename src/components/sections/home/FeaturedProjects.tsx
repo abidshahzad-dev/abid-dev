@@ -2,13 +2,20 @@
 
 import { motion } from 'framer-motion';
 import Link from 'next/link';
-import { ExternalLink, ArrowRight } from 'lucide-react';
+import { ExternalLink, ArrowRight, TrendingUp } from 'lucide-react';
 import { FaGithub } from 'react-icons/fa';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { Badge } from '@/components/ui/Badge';
 import { projects } from '@/lib/data/projects';
 
 const featured = projects.filter((p) => p.featured).slice(0, 3);
+
+const categoryColors: Record<string, 'indigo' | 'purple' | 'cyan' | 'green'> = {
+  'Next.js': 'indigo',
+  React: 'cyan',
+  WordPress: 'purple',
+  Drupal: 'green',
+};
 
 const cardVariants = {
   hidden: { opacity: 0, y: 40 },
@@ -19,25 +26,18 @@ const cardVariants = {
   }),
 };
 
-const categoryColors: Record<string, 'indigo' | 'purple' | 'cyan' | 'green'> = {
-  'Next.js': 'indigo',
-  React: 'cyan',
-  WordPress: 'purple',
-  Drupal: 'green',
-};
-
 export function FeaturedProjects() {
   return (
-    <section className="section-padding bg-white dark:bg-[#050816]">
+    <section className="section-padding bg-white dark:bg-bg-primary">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          badge="Selected Work"
-          title="Featured "
-          highlight="Projects"
-          description="A selection of projects I'm proud of — from enterprise dashboards to high-performance WordPress stores."
+          badge="Case Studies"
+          title="Selected "
+          highlight="Work"
+          description="Real projects, real numbers. Every engagement is driven by a problem worth solving."
         />
 
-        <div className="mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="mt-14 grid grid-cols-1 lg:grid-cols-3 gap-6">
           {featured.map((project, i) => (
             <motion.article
               key={project.slug}
@@ -46,34 +46,44 @@ export function FeaturedProjects() {
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: '-50px' }}
-              whileHover={{ y: -6 }}
+              whileHover={{ y: -5 }}
               className="group glass rounded-2xl overflow-hidden flex flex-col hover:border-indigo-500/40 transition-all duration-300"
             >
-              {/* Image placeholder */}
-              <div className="relative h-48 bg-gradient-to-br from-indigo-900/40 via-purple-900/30 to-slate-900/50 overflow-hidden">
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-500/30 to-purple-500/30 border border-white/10 flex items-center justify-center text-2xl font-bold text-white/40">
-                    {project.title.charAt(0)}
-                  </div>
+              {/* Card header */}
+              <div className="relative h-40 bg-linear-to-br from-indigo-900/40 via-purple-900/30 to-slate-900/60 overflow-hidden flex items-center justify-center">
+                <div className="w-14 h-14 rounded-2xl bg-linear-to-br from-indigo-500/20 to-purple-500/20 border border-white/10 flex items-center justify-center text-2xl font-black text-white/50">
+                  {project.title.charAt(0)}
                 </div>
-                <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
+                <div className="absolute inset-0 bg-linear-to-t from-black/40 to-transparent" />
                 <div className="absolute top-3 right-3">
-                  <Badge variant={categoryColors[project.category] || 'indigo'}>
+                  <Badge variant={categoryColors[project.category] ?? 'indigo'}>
                     {project.category}
                   </Badge>
                 </div>
               </div>
 
-              {/* Content */}
               <div className="flex flex-col flex-1 p-6">
-                <h3 className="text-lg font-semibold text-slate-900 dark:text-white mb-2 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                {/* Title */}
+                <h3 className="text-base font-bold text-slate-900 dark:text-white mb-2 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors leading-snug">
                   {project.title}
                 </h3>
-                <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed flex-1 mb-4">
+
+                {/* Description (outcome-focused) */}
+                <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4 flex-1">
                   {project.description}
                 </p>
 
-                {/* Tech tags */}
+                {/* Result callout */}
+                {project.result && (
+                  <div className="flex items-start gap-2 mb-4 p-3 rounded-xl bg-green-500/5 border border-green-500/20">
+                    <TrendingUp className="w-3.5 h-3.5 text-green-500 shrink-0 mt-0.5" />
+                    <span className="text-xs text-green-600 dark:text-green-400 font-medium leading-snug">
+                      {project.result}
+                    </span>
+                  </div>
+                )}
+
+                {/* Tech stack */}
                 <div className="flex flex-wrap gap-1.5 mb-5">
                   {project.tech.slice(0, 4).map((t) => (
                     <span
@@ -90,13 +100,13 @@ export function FeaturedProjects() {
                   )}
                 </div>
 
-                {/* Links */}
+                {/* Footer links */}
                 <div className="flex items-center justify-between">
                   <Link
                     href={`/projects/${project.slug}`}
-                    className="text-sm font-medium text-indigo-600 dark:text-indigo-400 hover:text-indigo-500 inline-flex items-center gap-1 group/link"
+                    className="text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-500 inline-flex items-center gap-1.5 group/link"
                   >
-                    View Details
+                    Full Case Study
                     <ArrowRight className="w-3.5 h-3.5 group-hover/link:translate-x-1 transition-transform" />
                   </Link>
                   <div className="flex items-center gap-2">
@@ -129,7 +139,6 @@ export function FeaturedProjects() {
           ))}
         </div>
 
-        {/* View all */}
         <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
@@ -139,9 +148,9 @@ export function FeaturedProjects() {
         >
           <Link
             href="/projects"
-            className="inline-flex items-center gap-2 px-6 py-3 text-sm font-medium text-indigo-600 dark:text-indigo-400 border border-indigo-500/30 rounded-xl hover:bg-indigo-500/10 transition-all duration-200"
+            className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-indigo-600 dark:text-indigo-400 border border-indigo-500/30 rounded-xl hover:bg-indigo-500/10 transition-all duration-200"
           >
-            View All Projects
+            All Case Studies
             <ArrowRight className="w-4 h-4" />
           </Link>
         </motion.div>
@@ -149,3 +158,4 @@ export function FeaturedProjects() {
     </section>
   );
 }
+

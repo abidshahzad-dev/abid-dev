@@ -14,7 +14,7 @@ const socialLinks = [
   { label: 'GitHub', href: 'https://github.com/abidshahzad', icon: FaGithub },
   { label: 'LinkedIn', href: 'https://linkedin.com/in/abidshahzad', icon: FaLinkedin },
   { label: 'Twitter', href: 'https://twitter.com/abidshahzad', icon: FaTwitter },
-  { label: 'Email', href: 'mailto:hello@abidshahzad.dev', icon: Mail },
+  { label: 'Email', href: 'mailto:abidshahzid42@gmail.com', icon: Mail },
 ];
 
 export function Footer() {
@@ -80,10 +80,10 @@ export function Footer() {
               Available for freelance projects and full-time opportunities.
             </p>
             <a
-              href="mailto:hello@abidshahzad.dev"
+              href="mailto:abidshahzid42@gmail.com"
               className="inline-flex items-center gap-2 text-sm font-medium text-indigo-600 dark:text-indigo-400 hover:text-indigo-500 transition-colors"
             >
-              hello@abidshahzad.dev
+              abidshahzid42@gmail.com
               <ArrowUpRight className="w-3 h-3" />
             </a>
             <div className="mt-4">
