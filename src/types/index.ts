@@ -33,6 +33,7 @@ export type ProjectCategory =
   | 'Next.js'
   | 'WordPress'
   | 'Drupal'
+  | 'Core PHP'
   | 'All';
 
 export interface Service {

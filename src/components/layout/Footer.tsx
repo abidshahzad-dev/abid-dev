@@ -11,9 +11,9 @@ const navLinks = [
 ];
 
 const socialLinks = [
-  { label: 'GitHub', href: 'https://github.com/abidshahzad', icon: FaGithub },
-  { label: 'LinkedIn', href: 'https://linkedin.com/in/abidshahzad', icon: FaLinkedin },
-  { label: 'Twitter', href: 'https://twitter.com/abidshahzad', icon: FaTwitter },
+  { label: 'GitHub', href: 'https://github.com/AbidShahzadDev', icon: FaGithub },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/abid-shahzad-1b8086273/', icon: FaLinkedin },
+  // { label: 'Twitter', href: 'https://twitter.com/abidshahzad', icon: FaTwitter },
   { label: 'Email', href: 'mailto:abidshahzid42@gmail.com', icon: Mail },
 ];
 
@@ -102,9 +102,9 @@ export function Footer() {
           </p>
           <p className="text-sm text-slate-500 dark:text-slate-500">
             Built with{' '}
-            <span className="text-indigo-500">Next.js</span>
-            {' & '}
-            <span className="text-purple-500">Framer Motion</span>
+            <span className="text-indigo-500">React.js, Next.js and WordPress</span>
+            {/* {' & '}
+            <span className="text-purple-500">Framer Motion</span> */}
           </p>
         </div>
       </div>

@@ -9,7 +9,7 @@ const skillGroups = [
     color: 'indigo',
     skills: [
       'React.js', 'Next.js', 'TypeScript', 'JavaScript (ES6+)',
-      'Tailwind CSS', 'Framer Motion', 'HTML5 / CSS3', 'SCSS / SASS',
+      'Tailwind CSS', 'HTML5 / CSS3', 'SCSS / SASS',
     ],
   },
   {

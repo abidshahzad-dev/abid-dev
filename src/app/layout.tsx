@@ -12,7 +12,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://abidshahzad.dev'),
+  metadataBase: new URL('http://abid-shahzad.vercel.app/'),
   title: {
     default: 'Abid Shahzad — Frontend Developer for Hire | Next.js, React & WordPress',
     template: '%s | Abid Shahzad',
@@ -33,12 +33,12 @@ export const metadata: Metadata = {
     'High-performance websites',
     'Abid Shahzad',
   ],
-  authors: [{ name: 'Abid Shahzad', url: 'https://abidshahzad.dev' }],
+  authors: [{ name: 'Abid Shahzad', url: 'http://abid-shahzad.vercel.app/' }],
   creator: 'Abid Shahzad',
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://abidshahzad.dev',
+    url: 'http://abid-shahzad.vercel.app/',
     siteName: 'Abid Shahzad — Frontend Developer',
     title: 'Abid Shahzad — Frontend Developer for Hire | Next.js, React & WordPress',
     description:
@@ -76,13 +76,13 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: 'Abid Shahzad',
-  url: 'https://abidshahzad.dev',
+  url: 'http://abid-shahzad.vercel.app/',
   jobTitle: 'Frontend Developer',
   description:
     'Frontend Developer specializing in Next.js, React, WordPress & Drupal.',
   sameAs: [
-    'https://github.com/abidshahzad',
-    'https://linkedin.com/in/abidshahzad',
+    'https://github.com/AbidShahzadDev',
+    'https://www.linkedin.com/in/abid-shahzad-1b8086273/',
     'https://twitter.com/abidshahzad',
   ],
 };

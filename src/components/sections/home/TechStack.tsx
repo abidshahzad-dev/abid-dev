@@ -10,15 +10,22 @@ const logos: Record<string, string> = {
   'Tailwind CSS': 'TW',
   'WordPress': 'WP',
   'Drupal': 'D',
-  'Framer Motion': 'FM',
+  // 'Framer Motion': 'FM',
   'Node.js': 'NJ',
+  'Elementor Pro': 'EP',
+  'WpBakery': 'WB',
+  'Gutenberg': 'GB',
+  'Bricks Builder': 'BB',
+  'Contact Form 7': 'CF7',
+  'Custom Post Types': 'CPT',
+  'ACF': 'ACF',
 };
 
 export function TechStack() {
   const doubled = [...techStackBadges, ...techStackBadges];
 
   return (
-    <section className="py-16 bg-slate-50 dark:bg-[#0d1224] border-y border-slate-200 dark:border-white/5 overflow-hidden">
+    <section className="py-16 bg-slate-50 dark:bg-bg-secondary border-y border-slate-200 dark:border-white/5 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8">
         <p className="text-center text-xs font-semibold tracking-widest uppercase text-slate-400 dark:text-slate-600">
           Technologies I work with
@@ -27,8 +34,8 @@ export function TechStack() {
 
       <div className="relative flex overflow-hidden">
         {/* Fade edges */}
-        <div className="absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-slate-50 dark:from-[#0d1224] to-transparent z-10" />
-        <div className="absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-slate-50 dark:from-[#0d1224] to-transparent z-10" />
+        <div className="absolute inset-y-0 left-0 w-24 bg-linear-to-r from-slate-50 dark:bg-bg-secondary to-transparent z-10" />
+        <div className="absolute inset-y-0 right-0 w-24 bg-linear-to-l from-slate-50 dark:bg-bg-secondary to-transparent z-10" />
 
         <motion.div
           className="flex gap-6 pr-6"

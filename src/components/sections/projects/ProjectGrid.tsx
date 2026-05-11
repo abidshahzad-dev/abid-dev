@@ -3,13 +3,15 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
-import { ExternalLink, ArrowRight } from 'lucide-react';
-import { FaGithub } from 'react-icons/fa';
+import { ArrowRight } from 'lucide-react';
+// import { FaGithub } from 'react-icons/fa';
 import { projects } from '@/lib/data/projects';
 import { Badge } from '@/components/ui/Badge';
 import type { ProjectCategory } from '@/types';
 
-const categories: ProjectCategory[] = ['All', 'Next.js', 'React', 'WordPress', 'Drupal'];
+type ProjectFilter = 'All' | 'React / Next.js' | 'WordPress' | 'Drupal';
+
+const categories: ProjectFilter[] = ['All', 'React / Next.js', 'WordPress', 'Drupal'];
 
 const categoryColors: Record<string, 'indigo' | 'purple' | 'cyan' | 'green'> = {
   'Next.js': 'indigo',
@@ -19,12 +21,15 @@ const categoryColors: Record<string, 'indigo' | 'purple' | 'cyan' | 'green'> = {
 };
 
 export function ProjectGrid() {
-  const [active, setActive] = useState<ProjectCategory>('All');
+  const [active, setActive] = useState<ProjectFilter>('All');
 
-  const filtered =
-    active === 'All'
-      ? projects
-      : projects.filter((p) => p.category === active);
+  const matchesActiveFilter = (category: ProjectCategory) => {
+    if (active === 'All') return true;
+    if (active === 'React / Next.js') return category === 'React' || category === 'Next.js';
+    return category === active;
+  };
+
+  const filtered = projects.filter((p) => matchesActiveFilter(p.category));
 
   return (
     <div>
@@ -60,13 +65,13 @@ export function ProjectGrid() {
               className="group glass rounded-2xl overflow-hidden flex flex-col hover:border-indigo-500/40 transition-all duration-300"
             >
               {/* Image placeholder */}
-              <div className="relative h-44 bg-gradient-to-br from-indigo-900/40 via-purple-900/30 to-slate-900/50 overflow-hidden">
+              <div className="relative h-44 bg-linear-to-br from-indigo-900/40 via-purple-900/30 to-slate-900/50 overflow-hidden">
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-500/30 to-purple-500/30 border border-white/10 flex items-center justify-center text-xl font-bold text-white/40">
+                  <div className="w-14 h-14 rounded-2xl bg-linear-to-br from-indigo-500/30 to-purple-500/30 border border-white/10 flex items-center justify-center text-xl font-bold text-white/40">
                     {project.title.charAt(0)}
                   </div>
                 </div>
-                <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
+                <div className="absolute inset-0 bg-linear-to-t from-black/50 to-transparent" />
                 <div className="absolute top-3 right-3">
                   <Badge variant={categoryColors[project.category] || 'indigo'}>
                     {project.category}
@@ -113,7 +118,7 @@ export function ProjectGrid() {
                     Details
                     <ArrowRight className="w-3.5 h-3.5 group-hover/link:translate-x-1 transition-transform" />
                   </Link>
-                  <div className="flex gap-2">
+                  {/* <div className="flex gap-2">
                     {project.githubUrl && (
                       <a
                         href={project.githubUrl}
@@ -136,7 +141,7 @@ export function ProjectGrid() {
                         <ExternalLink className="w-4 h-4" />
                       </a>
                     )}
-                  </div>
+                  </div> */}
                 </div>
               </div>
             </motion.article>

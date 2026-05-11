@@ -4,24 +4,17 @@ import { Mail } from 'lucide-react';
 const socialLinks = [
   {
     label: 'GitHub',
-    href: 'https://github.com/abidshahzad',
+    href: 'https://github.com/AbidShahzadDev',
     icon: FaGithub,
     desc: '@abidshahzad',
     color: 'hover:text-slate-900 dark:hover:text-white',
   },
   {
     label: 'LinkedIn',
-    href: 'https://linkedin.com/in/abidshahzad',
+    href: 'https://www.linkedin.com/in/abid-shahzad-1b8086273/',
     icon: FaLinkedin,
     desc: 'Abid Shahzad',
     color: 'hover:text-blue-600 dark:hover:text-blue-400',
-  },
-  {
-    label: 'Twitter',
-    href: 'https://twitter.com/abidshahzad',
-    icon: FaTwitter,
-    desc: '@abidshahzad',
-    color: 'hover:text-sky-500',
   },
   {
     label: 'Email',
@@ -32,7 +25,7 @@ const socialLinks = [
   },
   {
     label: 'WhatsApp',
-    href: 'https://wa.me/1234567890',
+    href: 'https://wa.me/+923194620040',
     icon: FaWhatsapp,
     desc: 'Quick Chat',
     color: 'hover:text-green-500',

@@ -9,7 +9,7 @@ export const skills: SkillCategory[] = [
       { name: 'TypeScript', level: 85 },
       { name: 'JavaScript (ES6+)', level: 95 },
       { name: 'Tailwind CSS', level: 93 },
-      { name: 'Framer Motion', level: 80 },
+      // { name: 'Framer Motion', level: 80 },
       { name: 'HTML5 / CSS3', level: 98 },
       { name: 'SCSS / SASS', level: 88 },
     ],
@@ -45,6 +45,6 @@ export const techStackBadges = [
   { name: 'Tailwind CSS', color: '#06B6D4' },
   { name: 'WordPress', color: '#21759B' },
   { name: 'Drupal', color: '#0678BE' },
-  { name: 'Framer Motion', color: '#FF0050' },
+  // { name: 'Framer Motion', color: '#FF0050' },
   { name: 'Node.js', color: '#8CC84B' },
 ];

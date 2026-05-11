@@ -68,7 +68,7 @@ export function ContactForm() {
         </div>
         <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">Message Sent!</h3>
         <p className="text-slate-500 dark:text-slate-400 mb-6">
-          Thanks for reaching out. I'll get back to you within 24 hours.
+          Thanks for reaching out. I&apos;ll get back to you within 24 hours.
         </p>
         <Button onClick={() => setStatus('idle')} variant="outline" size="sm">
           Send Another
