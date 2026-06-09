@@ -5,6 +5,7 @@ import { ArrowLeft, ExternalLink, CheckCircle2, TrendingUp } from 'lucide-react'
 import { FaGithub } from 'react-icons/fa';
 import { projects } from '@/lib/data/projects';
 import { Badge } from '@/components/ui/Badge';
+import { ProjectImage } from '@/components/ui/ProjectImage';
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -36,6 +37,7 @@ export default async function ProjectDetailPage({ params }: Props) {
   const project = projects.find((p) => p.slug === slug);
 
   if (!project) notFound();
+  const heroImage = project.heroImage || project.image;
 
   return (
     <article className="min-h-screen bg-white dark:bg-bg-primary pt-24 pb-20">
@@ -91,9 +93,15 @@ export default async function ProjectDetailPage({ params }: Props) {
           </div>
         </div>
 
-        {/* Hero image placeholder */}
-        <div className="w-full h-72 md:h-80 rounded-2xl bg-linear-to-br from-indigo-900/40 via-purple-900/30 to-slate-900/50 border border-white/10 flex items-center justify-center mb-12 overflow-hidden relative">
-          <div className="text-6xl font-black text-white/10">{project.title.charAt(0)}</div>
+        {/* Hero image */}
+        <div className="w-full h-72 md:h-96 rounded-2xl bg-linear-to-br from-indigo-900/40 via-purple-900/30 to-slate-900/50 border border-white/10 mb-12 overflow-hidden relative">
+          <ProjectImage
+            src={heroImage}
+            alt={`${project.title} hero image`}
+            title={project.title}
+            loading="eager"
+            className="object-cover"
+          />
           <div className="absolute inset-0 bg-linear-to-t from-black/30 to-transparent" />
         </div>
 

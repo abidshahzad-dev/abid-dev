@@ -6,6 +6,7 @@ import { ExternalLink, ArrowRight, TrendingUp } from 'lucide-react';
 import { FaGithub } from 'react-icons/fa';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { Badge } from '@/components/ui/Badge';
+import { ProjectImage } from '@/components/ui/ProjectImage';
 import { projects } from '@/lib/data/projects';
 
 const featured = projects.filter((p) => p.featured).slice(0, 3);
@@ -49,11 +50,14 @@ export function FeaturedProjects() {
               whileHover={{ y: -5 }}
               className="group glass rounded-2xl overflow-hidden flex flex-col hover:border-indigo-500/40 transition-all duration-300"
             >
-              {/* Card header */}
+              {/* Card image */}
               <div className="relative h-40 bg-linear-to-br from-indigo-900/40 via-purple-900/30 to-slate-900/60 overflow-hidden flex items-center justify-center">
-                <div className="w-14 h-14 rounded-2xl bg-linear-to-br from-indigo-500/20 to-purple-500/20 border border-white/10 flex items-center justify-center text-2xl font-black text-white/50">
-                  {project.title.charAt(0)}
-                </div>
+                <ProjectImage
+                  src={project.image}
+                  alt={`${project.title} featured image`}
+                  title={project.title}
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                />
                 <div className="absolute inset-0 bg-linear-to-t from-black/40 to-transparent" />
                 <div className="absolute top-3 right-3">
                   <Badge variant={categoryColors[project.category] ?? 'indigo'}>

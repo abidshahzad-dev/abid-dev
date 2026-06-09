@@ -7,6 +7,7 @@ import { ArrowRight } from 'lucide-react';
 // import { FaGithub } from 'react-icons/fa';
 import { projects } from '@/lib/data/projects';
 import { Badge } from '@/components/ui/Badge';
+import { ProjectImage } from '@/components/ui/ProjectImage';
 import type { ProjectCategory } from '@/types';
 
 type ProjectFilter = 'All' | 'React / Next.js' | 'WordPress' | 'Drupal';
@@ -64,13 +65,14 @@ export function ProjectGrid() {
               whileHover={{ y: -6 }}
               className="group glass rounded-2xl overflow-hidden flex flex-col hover:border-indigo-500/40 transition-all duration-300"
             >
-              {/* Image placeholder */}
+              {/* Featured image */}
               <div className="relative h-44 bg-linear-to-br from-indigo-900/40 via-purple-900/30 to-slate-900/50 overflow-hidden">
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="w-14 h-14 rounded-2xl bg-linear-to-br from-indigo-500/30 to-purple-500/30 border border-white/10 flex items-center justify-center text-xl font-bold text-white/40">
-                    {project.title.charAt(0)}
-                  </div>
-                </div>
+                <ProjectImage
+                  src={project.image}
+                  alt={`${project.title} featured image`}
+                  title={project.title}
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                />
                 <div className="absolute inset-0 bg-linear-to-t from-black/50 to-transparent" />
                 <div className="absolute top-3 right-3">
                   <Badge variant={categoryColors[project.category] || 'indigo'}>

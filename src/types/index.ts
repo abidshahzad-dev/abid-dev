@@ -9,6 +9,7 @@ export interface Project {
   githubUrl?: string;
   featured: boolean;
   image: string;
+  heroImage?: string;
   screenshots?: string[];
   problem?: string;
   solution?: string;

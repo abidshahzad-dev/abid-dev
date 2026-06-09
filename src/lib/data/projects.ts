@@ -1,6 +1,196 @@
 import { Project } from '@/types';
 
 export const projects: Project[] = [
+  
+{
+  slug: 'rezso-dashboard',
+  title: 'Rezso – Dashboard for [Business Type/Industry]',
+  description:
+    'Developed a responsive and interactive dashboard for Rezso, designed to provide real-time insights, data visualization, and user management features tailored for [specific business use case].',
+  longDescription:
+    'Rezso is a platform that requires a dynamic dashboard to provide users with a centralized view of key business metrics, activity monitoring, and system management. Built using **Next.js**, **TypeScript**, and **Tailwind CSS**, the dashboard includes features like real-time data updates, customizable widgets, analytics visualizations, and role-based access controls. The dashboard is designed to enhance the user experience by providing interactive elements such as charts, tables, and filters, making data management seamless and intuitive.',
+  tech: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Chart.js', 'React Query', 'API integrations'],
+  category: 'Next.js',
+  liveUrl: '', // Omit if not sharing live URL
+  githubUrl: '', // Omit if not sharing GitHub link
+  featured: true,
+  image: '/projects/rezso-dashboard.png', // Use a screenshot of your dashboard
+  problem: 
+    'The platform needed an intuitive, real-time dashboard that would allow users to efficiently monitor data, manage operations, and access key metrics in a centralized, easy-to-navigate interface.',
+  solution: 
+    'Created a feature-rich dashboard using **Next.js** for optimal performance, **TypeScript** for type safety, and **Tailwind CSS** for responsive design. Integrated real-time data feeds, data filtering, role-based access control, and dynamic charts to display actionable insights for users.',
+  result: 
+    'The dashboard enabled users to track important metrics in real time, interact with data visualizations, and manage user access, improving decision-making efficiency and operational transparency.',
+  impact: [
+    'Real-time data updates with interactive elements',
+    'Optimized for mobile and desktop views with responsive design',
+    'Improved user decision-making with advanced data filtering and charting',
+    'Scalable architecture with role-based access control (RBAC)',
+  ],
+  features: [
+    'Real-time data visualization with charts and graphs',
+    'Customizable dashboard widgets for personalized user experience',
+    'Role-based access control (RBAC) for secure data access',
+    'Advanced filtering and data manipulation tools',
+    'Mobile-first design with Tailwind CSS',
+    'Optimized performance with server-side rendering (SSR)',
+  ],
+},
+{
+  slug: 'elite-wheel-of-fortune-dashboard',
+  title: 'Elite Wheel of Fortune – Interactive Game Dashboard',
+  description:
+    'Developed a responsive and interactive dashboard for the Elite Wheel of Fortune game, designed to provide users with real-time game statistics, user management features, and game interactions in a dynamic and engaging interface.',
+  longDescription:
+    'Elite Wheel of Fortune is an online interactive game platform where users can spin the wheel for rewards. The platform needed a dynamic dashboard to display game statistics, track spins, manage user profiles, and offer rewards in real time. Built using **Next.js**, **TypeScript**, and **Tailwind CSS**, the dashboard integrates live game data updates, user stats, reward tracking, and real-time leaderboards. The dashboard provides an engaging, responsive user interface that allows users to interact with live data, track their spins, and monitor their rewards.',
+  tech: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Chart.js', 'React Query', 'API Integrations'],
+  category: 'Next.js',
+  liveUrl: '', // Omit if not sharing live URL
+  githubUrl: '', // Omit if not sharing GitHub link
+  featured: true,
+  image: '/projects/elite-wheel-of-fortune.png', // Use a screenshot of your dashboard
+  problem: 
+    'The platform needed an interactive, real-time dashboard to efficiently track game spins, manage user stats, display rewards, and provide a seamless experience for players.',
+  solution: 
+    'Developed a feature-rich dashboard using **Next.js** for real-time rendering, **TypeScript** for type safety, and **Tailwind CSS** for responsiveness. Integrated real-time game data feeds, spin history, user stats, rewards, and dynamic leaderboards to ensure engaging and informative interactions for players.',
+  result: 
+    'The dashboard allowed users to track their progress, view real-time statistics, and engage with game activities more effectively. It enhanced player experience by providing visual feedback, tracking spins, and displaying rewards in a centralized interface.',
+  impact: [
+    'Real-time game statistics and spin tracking',
+    'Optimized for mobile and desktop views with responsive design',
+    'Improved player engagement through interactive elements and rewards tracking',
+    'Seamless experience with fast data updates and smooth game interactions',
+  ],
+  features: [
+    'Real-time game statistics with dynamic charts and graphs',
+    'Leaderboard and user ranking system for competitive engagement',
+    'Customizable dashboard widgets for personalized player experience',
+    'Spin tracking and reward display for player motivation',
+    'Mobile-first design with Tailwind CSS',
+    'Optimized performance with server-side rendering (SSR)',
+  ],
+},
+{
+  slug: 'fotivo-studio-dashboard',
+  title: 'Fotivo Studio – Image Creation Web App & Dashboard',
+  description:
+    'Developed a responsive and interactive web application for Fotivo Studio, allowing users to create, edit, and manage images with an intuitive dashboard interface for better user engagement and content creation.',
+  longDescription:
+    'Fotivo Studio is an image creation web application built with **Next.js** and designed to empower users to create stunning visuals with a user-friendly interface. The platform includes a dynamic **dashboard** for managing image projects, viewing statistics, and customizing creative assets. Built with **Next.js**, **TypeScript**, and **Tailwind CSS**, the app allows for real-time image editing and instant preview updates. The dashboard facilitates access to personal projects, saved images, and provides seamless workflows for efficient design management.',
+  tech: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Canvas API', 'React Query', 'Image manipulation libraries'],
+  category: 'Next.js',
+  liveUrl: 'https://studio.fotivo.app/', // Demo URL for the web app and dashboard
+  githubUrl: '', // Omit if not sharing GitHub link
+  featured: true,
+  image: '/projects/fotivo-studio.png', // Use a screenshot of your dashboard or a key feature
+  problem: 
+    'Fotivo Studio required an intuitive web platform for users to create, edit, and manage their images, while providing a seamless and interactive dashboard to monitor and organize their projects and assets.',
+  solution: 
+    'Built a feature-rich web app using **Next.js** for dynamic rendering, **TypeScript** for type safety, and **Tailwind CSS** for responsive design. Integrated the **Canvas API** for real-time image editing, custom filters, and interactive previewing. The dashboard includes project tracking, image management, and performance analytics to enhance user experience and creative control.',
+  result: 
+    'The web app enabled users to create high-quality images, access saved projects, and manage their content seamlessly. The dashboard facilitated easy project organization and real-time data interaction, improving the overall user workflow.',
+  impact: [
+    'Interactive image creation and editing features',
+    'Seamless integration with real-time updates',
+    'Optimized for mobile and desktop with responsive design',
+    'Improved project management and tracking through the dashboard',
+  ],
+  features: [
+    'Real-time image creation with instant preview and editing',
+    'Customizable design templates and tools for creating images',
+    'User dashboard with project management and tracking',
+    'Canvas API integration for image manipulation',
+    'Mobile-first design with Tailwind CSS',
+    'Optimized performance with server-side rendering (SSR)',
+  ],
+},
+{
+  slug: 'openline-admin-dashboard',
+  title: 'Openline – Admin Dashboard for AI Communication Platform',
+  description:
+    'Developed a private admin dashboard using Next.js, TypeScript, and Tailwind CSS to manage users, sessions, content, and platform activity for an AI-powered relationship communication product.',
+
+  longDescription:
+    'Openline is an AI-guided communication platform designed to help couples reflect privately, communicate calmly, find common ground, and move toward healthier solutions. I developed the private admin dashboard using Next.js, TypeScript, and Tailwind CSS, focusing on clean data management, responsive UI, user/session monitoring, content control, and operational visibility. The dashboard was built to support internal teams with a secure, scalable, and easy-to-use interface for managing platform activity and user engagement.',
+
+  tech: ['Next.js', 'TypeScript', 'Tailwind CSS', 'React', 'API Integrations'],
+  category: 'Next.js',
+  liveUrl: '', // Private client project — URL not shared
+  githubUrl: '', // Private repository
+  featured: true,
+  image: '/projects/openline-admin.png',
+
+  problem:
+    'The platform required a private internal dashboard where administrators could monitor users, manage communication sessions, review platform activity, and maintain operational control without exposing sensitive user or client data.',
+
+  solution:
+    'Built a secure and responsive admin dashboard with reusable Next.js components, TypeScript-based data handling, Tailwind CSS layouts, protected routes, API-based data fetching, tables, filters, status indicators, and dashboard cards for quick platform insights.',
+
+  result:
+    'Delivered a modern admin dashboard that improves internal visibility, simplifies platform management, and gives administrators a centralized interface for monitoring activity, users, and system workflows.',
+
+  impact: [
+    'Private admin system without exposing client or user data',
+    'Responsive dashboard UI optimized for desktop and tablet use',
+    'Improved internal management of users, sessions, and platform activity',
+    'Reusable component structure for scalable future features',
+    'Clean and secure interface for operational teams',
+  ],
+
+  features: [
+    'Admin dashboard overview with key platform metrics',
+    'User management and profile monitoring',
+    'Session/activity tracking',
+    'Content and communication management sections',
+    'Search, filter, and table-based data views',
+    'Protected admin routes',
+    'Responsive UI with Tailwind CSS',
+    'Reusable components for cards, tables, forms, and modals',
+    'API integration for dynamic dashboard data',
+  ],
+},
+{
+  slug: 'maslow-dashboard',
+  title: 'Maslow – Admin Dashboard for Interview-Based Platform',
+  description:
+    'Developed a modern, interactive admin dashboard for Maslow using Next.js, TypeScript, and Tailwind CSS. The platform is designed to facilitate and streamline the interview process with a focus on recruiter and candidate interactions, tracking, and analytics.',
+
+  longDescription:
+    'Maslow is a platform that supports recruitment processes with a focus on interview management, tracking candidate progress, and analyzing data to improve hiring decisions. The dashboard, built with **Next.js**, **TypeScript**, and **Tailwind CSS**, offers features like role-based access control, real-time data visualizations, candidate profiles, and analytics tools to help administrators track and optimize the recruitment workflow. It integrates customizable reporting, session tracking, and collaborative tools for efficient recruiter performance.',
+
+  tech: ['Next.js', 'TypeScript', 'Tailwind CSS', 'React', 'API Integrations'],
+  category: 'Next.js',
+  liveUrl: '', // Private project, URL not shared
+  githubUrl: '', // Not publicly available
+  featured: true,
+  image: '/projects/maslowhq.png', // Use a screenshot or mockup of your dashboard
+
+  problem:
+    'The platform required a robust admin dashboard that could provide recruiters with real-time insights into candidate progress, interview status, analytics, and communication logs, without compromising security or data privacy.',
+
+  solution:
+    'Created a fully responsive admin dashboard with Next.js for dynamic rendering, TypeScript for type safety, and Tailwind CSS for responsive styling. Integrated features like candidate profile management, interview tracking, data visualization for performance, and role-based access control to ensure secure and smooth recruitment workflows.',
+
+  result:
+    'A polished, highly functional admin dashboard that enables seamless interaction with candidate data, interview progress, and analytics, ultimately improving hiring decision-making and operational efficiency.',
+
+  impact: [
+    'Real-time data updates with candidate tracking',
+    'Optimized for mobile and desktop with a mobile-first design',
+    'Improved recruitment processes through interactive charts and data visualization',
+    'Secure, role-based access control to protect sensitive recruitment data',
+  ],
+
+  features: [
+    'Real-time candidate tracking and interview status updates',
+    'Customizable dashboards with dynamic widgets',
+    'Data visualization with charts and performance metrics',
+    'User and role management for secure dashboard access',
+    'Search, filter, and sort capabilities for candidate profiles',
+    'Responsive UI built with Tailwind CSS',
+    'Seamless data fetching and updates using React Query or similar tools',
+  ],
+},
  {
   slug: 'digitalvibez-us',
   title: 'Digital Vibez – Digital Marketing Agency',
@@ -13,7 +203,7 @@ export const projects: Project[] = [
   liveUrl: 'https://digitalvibez.us/',
   githubUrl: '', // private or not publicly available
   featured: false,
-  image: '/projects/digitalvibez-us.png',
+  image: '/projects/digitalvibez.png',
   problem:
     'The agency lacked an optimized online presence to clearly communicate services, showcase expertise, and generate new leads in a competitive digital marketing landscape.',
   solution:
@@ -46,7 +236,7 @@ export const projects: Project[] = [
   liveUrl: 'https://www.partnerlinq.com/',
   githubUrl: '', // not public
   featured: false,
-  image: '/projects/partnerlinq-platform.png',
+  image: '/projects/partnerlinq.png',
   problem:
     'The business needed a scalable, content‑driven web presence to communicate complex technology offerings, improve brand authority, and convert enterprise traffic into qualified leads in a competitive supply chain solutions market.',
   solution:
@@ -79,7 +269,7 @@ export const projects: Project[] = [
   liveUrl: 'https://www.visionet.com/',
   githubUrl: '', // not publicly available
   featured: false,
-  image: '/projects/visionet-it-services.png',
+  image: '/projects/visionet.png',
   problem:
     'Visionet needed a modern, enterprise web presence to organize and present a broad range of services, solutions, industry expertise, partner alliances, and resources in a coherent structure that supports brand positioning and conversions.',
   solution:
@@ -112,7 +302,7 @@ export const projects: Project[] = [
   liveUrl: 'https://www.reteta.com/',
   githubUrl: '', // not publicly available
   featured: false,
-  image: '/projects/reteta-ai-platform.png',
+  image: '/projects/reteta.png',
   problem:
     'Healthcare providers needed a digital presence that clearly explained how AI could reduce clinician burden and improve documentation accuracy. The challenge was presenting complex AI product capabilities in a simple, trust‑focused interface.',
   solution:
@@ -145,7 +335,7 @@ export const projects: Project[] = [
   liveUrl: 'https://www.visionetventures.com/',
   githubUrl: '', // Not publicly available
   featured: false,
-  image: '/projects/visionet-ventures.png',
+  image: '/projects/visionetventures.png',
   problem:
     'The venture platform needed a digital presence to build trust among founders and investors and clearly communicate its unique value — combining capital, mentorship, tech expertise, and business growth support beyond traditional VC models.',
   solution:
@@ -179,7 +369,7 @@ export const projects: Project[] = [
   liveUrl: 'https://candyspoon-staging.jinnbyte-staging.com/',
   githubUrl: '', // not publicly shared
   featured: false,
-  image: '/projects/candyspoon-store.png',
+  image: '/projects/candyspoon.png',
   problem:
     'CandySpoon needed a digital storefront with full e‑commerce capabilities to sell desserts and sweets online with easy product discovery and checkout.',
   solution:
@@ -213,7 +403,7 @@ export const projects: Project[] = [
   liveUrl: 'https://resolteam.com/',
   githubUrl: '', // private/not publicly available
   featured: false,
-  image: '/projects/resolteam-security-services.png',
+  image: '/projects/resolteam.png',
   problem:
     'Resolteam required a digital platform that clearly and professionally communicates its range of security solutions (personal, corporate, and cybersecurity), mission, and history to potential clients across Italy in a trust‑building format. The site also needed to be responsive and accessible.',
   solution:
@@ -247,7 +437,7 @@ export const projects: Project[] = [
   liveUrl: 'https://www.footytalent.com/',
   githubUrl: '', // private/not publicly available
   featured: false,
-  image: '/projects/footytalent-platform.png',
+  image: '/projects/footytalent.png',
   problem:
     'The brand needed a professional digital presence that could clearly communicate its mission to connect football talent with opportunities and present dynamic content for player discovery, while supporting engagement from multiple user types (players, scouts, clubs).',
   solution:
@@ -281,7 +471,7 @@ export const projects: Project[] = [
   liveUrl: 'https://lap.beaconhouse.net/',
   githubUrl: '', // private/not publicly available
   featured: false,
-  image: '/projects/lap-beaconhouse-portal.png',
+  image: '/projects/lap-beaconhouse.png',
   problem:
     'Beaconhouse needed a centralized academic portal where students, parents, and teachers could find learning assessment information, results, and academic tools, presented in a clear and secure format.',
   solution:
@@ -349,7 +539,7 @@ export const projects: Project[] = [
   liveUrl: 'https://hrk.jinnbyte-staging.com/',
   githubUrl: '', // project repo not publicly shared
   featured: false,
-  image: '/projects/hrk-wordpress.png',
+  image: '/projects/hrk.png',
   problem:
     'HRK required a professional web presence that clearly communicated its service offerings and brand value, while enabling visitors to easily access information and engage with the company.',
   solution:
@@ -383,7 +573,7 @@ export const projects: Project[] = [
   liveUrl: 'https://toptec.us/',
   githubUrl: '', // if private or not shared
   featured: false,
-  image: '/projects/toptec-service-platform.png',
+  image: '/projects/toptec.png',
   problem:
     'Users struggled to find, compare, and book home services easily with clear visibility of available technicians and scheduled jobs.',
   solution:
@@ -417,7 +607,7 @@ export const projects: Project[] = [
   liveUrl: 'https://bookarezso.com/',
   githubUrl: '', // private/not publicly shared
   featured: false,
-  image: '/projects/bookarezso-platform.png',
+  image: '/projects/bookarezso.png',
   problem:
     'Bookarezso needed a digital presence to clearly communicate their professional services and improve user engagement with service information and inquiry forms.',
   solution:
@@ -451,7 +641,7 @@ export const projects: Project[] = [
   liveUrl: 'https://teethandsmile.pk/',
   githubUrl: '', // private or not publicly shared
   featured: false,
-  image: '/projects/teethandsmile-dental.png',
+  image: '/projects/teethandsmile.png',
   problem:
     'The dental clinic needed a modern, informative website to clearly showcase services, educational information, and contact/appointment pathways to patients while enhancing professional credibility.',
   solution:
@@ -519,7 +709,7 @@ export const projects: Project[] = [
   liveUrl: 'https://www.lizard-lounge.at/',
   githubUrl: '', // not publicly available
   featured: false,
-  image: '/projects/lizard-lounge-austria.png',
+  image: '/projects/lizard-lounge.png',
   problem:
     'A niche pet store needed a structured digital platform to showcase live animals (reptiles, amphibians, fish, invertebrates), terrarium plants, and accessories while providing clear product categories and shopping pathways.',
   solution:
@@ -553,7 +743,7 @@ export const projects: Project[] = [
   liveUrl: 'https://www.schweissmaschinen.at/',
   githubUrl: '', // not publicly available
   featured: false,
-  image: '/projects/schweissmaschinen‑welding‑equipment.png',
+  image: '/projects/schweissmaschinen.png',
   problem:
     'An industrial welding equipment supplier required a professional web presence that clearly organizes technical product categories and makes it easy for tradespeople and companies to find, evaluate, and engage with product offerings.',
   solution:
@@ -609,193 +799,4 @@ export const projects: Project[] = [
     'SEO‑friendly structure with meta content',
   ],
 },
-{
-  slug: 'rezso-dashboard',
-  title: 'Rezso – Dashboard for [Business Type/Industry]',
-  description:
-    'Developed a responsive and interactive dashboard for Rezso, designed to provide real-time insights, data visualization, and user management features tailored for [specific business use case].',
-  longDescription:
-    'Rezso is a platform that requires a dynamic dashboard to provide users with a centralized view of key business metrics, activity monitoring, and system management. Built using **Next.js**, **TypeScript**, and **Tailwind CSS**, the dashboard includes features like real-time data updates, customizable widgets, analytics visualizations, and role-based access controls. The dashboard is designed to enhance the user experience by providing interactive elements such as charts, tables, and filters, making data management seamless and intuitive.',
-  tech: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Chart.js', 'React Query', 'API integrations'],
-  category: 'Next.js',
-  liveUrl: '', // Omit if not sharing live URL
-  githubUrl: '', // Omit if not sharing GitHub link
-  featured: true,
-  image: '/projects/rezso-dashboard.png', // Use a screenshot of your dashboard
-  problem: 
-    'The platform needed an intuitive, real-time dashboard that would allow users to efficiently monitor data, manage operations, and access key metrics in a centralized, easy-to-navigate interface.',
-  solution: 
-    'Created a feature-rich dashboard using **Next.js** for optimal performance, **TypeScript** for type safety, and **Tailwind CSS** for responsive design. Integrated real-time data feeds, data filtering, role-based access control, and dynamic charts to display actionable insights for users.',
-  result: 
-    'The dashboard enabled users to track important metrics in real time, interact with data visualizations, and manage user access, improving decision-making efficiency and operational transparency.',
-  impact: [
-    'Real-time data updates with interactive elements',
-    'Optimized for mobile and desktop views with responsive design',
-    'Improved user decision-making with advanced data filtering and charting',
-    'Scalable architecture with role-based access control (RBAC)',
-  ],
-  features: [
-    'Real-time data visualization with charts and graphs',
-    'Customizable dashboard widgets for personalized user experience',
-    'Role-based access control (RBAC) for secure data access',
-    'Advanced filtering and data manipulation tools',
-    'Mobile-first design with Tailwind CSS',
-    'Optimized performance with server-side rendering (SSR)',
-  ],
-},
-{
-  slug: 'elite-wheel-of-fortune-dashboard',
-  title: 'Elite Wheel of Fortune – Interactive Game Dashboard',
-  description:
-    'Developed a responsive and interactive dashboard for the Elite Wheel of Fortune game, designed to provide users with real-time game statistics, user management features, and game interactions in a dynamic and engaging interface.',
-  longDescription:
-    'Elite Wheel of Fortune is an online interactive game platform where users can spin the wheel for rewards. The platform needed a dynamic dashboard to display game statistics, track spins, manage user profiles, and offer rewards in real time. Built using **Next.js**, **TypeScript**, and **Tailwind CSS**, the dashboard integrates live game data updates, user stats, reward tracking, and real-time leaderboards. The dashboard provides an engaging, responsive user interface that allows users to interact with live data, track their spins, and monitor their rewards.',
-  tech: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Chart.js', 'React Query', 'API Integrations'],
-  category: 'Next.js',
-  liveUrl: '', // Omit if not sharing live URL
-  githubUrl: '', // Omit if not sharing GitHub link
-  featured: true,
-  image: '/projects/elite-wheel-of-fortune-dashboard.png', // Use a screenshot of your dashboard
-  problem: 
-    'The platform needed an interactive, real-time dashboard to efficiently track game spins, manage user stats, display rewards, and provide a seamless experience for players.',
-  solution: 
-    'Developed a feature-rich dashboard using **Next.js** for real-time rendering, **TypeScript** for type safety, and **Tailwind CSS** for responsiveness. Integrated real-time game data feeds, spin history, user stats, rewards, and dynamic leaderboards to ensure engaging and informative interactions for players.',
-  result: 
-    'The dashboard allowed users to track their progress, view real-time statistics, and engage with game activities more effectively. It enhanced player experience by providing visual feedback, tracking spins, and displaying rewards in a centralized interface.',
-  impact: [
-    'Real-time game statistics and spin tracking',
-    'Optimized for mobile and desktop views with responsive design',
-    'Improved player engagement through interactive elements and rewards tracking',
-    'Seamless experience with fast data updates and smooth game interactions',
-  ],
-  features: [
-    'Real-time game statistics with dynamic charts and graphs',
-    'Leaderboard and user ranking system for competitive engagement',
-    'Customizable dashboard widgets for personalized player experience',
-    'Spin tracking and reward display for player motivation',
-    'Mobile-first design with Tailwind CSS',
-    'Optimized performance with server-side rendering (SSR)',
-  ],
-},
-{
-  slug: 'fotivo-studio-dashboard',
-  title: 'Fotivo Studio – Image Creation Web App & Dashboard',
-  description:
-    'Developed a responsive and interactive web application for Fotivo Studio, allowing users to create, edit, and manage images with an intuitive dashboard interface for better user engagement and content creation.',
-  longDescription:
-    'Fotivo Studio is an image creation web application built with **Next.js** and designed to empower users to create stunning visuals with a user-friendly interface. The platform includes a dynamic **dashboard** for managing image projects, viewing statistics, and customizing creative assets. Built with **Next.js**, **TypeScript**, and **Tailwind CSS**, the app allows for real-time image editing and instant preview updates. The dashboard facilitates access to personal projects, saved images, and provides seamless workflows for efficient design management.',
-  tech: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Canvas API', 'React Query', 'Image manipulation libraries'],
-  category: 'Next.js',
-  liveUrl: 'https://studio.fotivo.app/', // Demo URL for the web app and dashboard
-  githubUrl: '', // Omit if not sharing GitHub link
-  featured: true,
-  image: '/projects/fotivo-studio-dashboard.png', // Use a screenshot of your dashboard or a key feature
-  problem: 
-    'Fotivo Studio required an intuitive web platform for users to create, edit, and manage their images, while providing a seamless and interactive dashboard to monitor and organize their projects and assets.',
-  solution: 
-    'Built a feature-rich web app using **Next.js** for dynamic rendering, **TypeScript** for type safety, and **Tailwind CSS** for responsive design. Integrated the **Canvas API** for real-time image editing, custom filters, and interactive previewing. The dashboard includes project tracking, image management, and performance analytics to enhance user experience and creative control.',
-  result: 
-    'The web app enabled users to create high-quality images, access saved projects, and manage their content seamlessly. The dashboard facilitated easy project organization and real-time data interaction, improving the overall user workflow.',
-  impact: [
-    'Interactive image creation and editing features',
-    'Seamless integration with real-time updates',
-    'Optimized for mobile and desktop with responsive design',
-    'Improved project management and tracking through the dashboard',
-  ],
-  features: [
-    'Real-time image creation with instant preview and editing',
-    'Customizable design templates and tools for creating images',
-    'User dashboard with project management and tracking',
-    'Canvas API integration for image manipulation',
-    'Mobile-first design with Tailwind CSS',
-    'Optimized performance with server-side rendering (SSR)',
-  ],
-},
-{
-  slug: 'openline-admin-dashboard',
-  title: 'Openline – Admin Dashboard for AI Communication Platform',
-  description:
-    'Developed a private admin dashboard using Next.js, TypeScript, and Tailwind CSS to manage users, sessions, content, and platform activity for an AI-powered relationship communication product.',
-
-  longDescription:
-    'Openline is an AI-guided communication platform designed to help couples reflect privately, communicate calmly, find common ground, and move toward healthier solutions. I developed the private admin dashboard using Next.js, TypeScript, and Tailwind CSS, focusing on clean data management, responsive UI, user/session monitoring, content control, and operational visibility. The dashboard was built to support internal teams with a secure, scalable, and easy-to-use interface for managing platform activity and user engagement.',
-
-  tech: ['Next.js', 'TypeScript', 'Tailwind CSS', 'React', 'API Integrations'],
-  category: 'Next.js',
-  liveUrl: '', // Private client project — URL not shared
-  githubUrl: '', // Private repository
-  featured: true,
-  image: '/projects/openline-admin-dashboard.png',
-
-  problem:
-    'The platform required a private internal dashboard where administrators could monitor users, manage communication sessions, review platform activity, and maintain operational control without exposing sensitive user or client data.',
-
-  solution:
-    'Built a secure and responsive admin dashboard with reusable Next.js components, TypeScript-based data handling, Tailwind CSS layouts, protected routes, API-based data fetching, tables, filters, status indicators, and dashboard cards for quick platform insights.',
-
-  result:
-    'Delivered a modern admin dashboard that improves internal visibility, simplifies platform management, and gives administrators a centralized interface for monitoring activity, users, and system workflows.',
-
-  impact: [
-    'Private admin system without exposing client or user data',
-    'Responsive dashboard UI optimized for desktop and tablet use',
-    'Improved internal management of users, sessions, and platform activity',
-    'Reusable component structure for scalable future features',
-    'Clean and secure interface for operational teams',
-  ],
-
-  features: [
-    'Admin dashboard overview with key platform metrics',
-    'User management and profile monitoring',
-    'Session/activity tracking',
-    'Content and communication management sections',
-    'Search, filter, and table-based data views',
-    'Protected admin routes',
-    'Responsive UI with Tailwind CSS',
-    'Reusable components for cards, tables, forms, and modals',
-    'API integration for dynamic dashboard data',
-  ],
-},
-{
-  slug: 'maslow-dashboard',
-  title: 'Maslow – Admin Dashboard for Interview-Based Platform',
-  description:
-    'Developed a modern, interactive admin dashboard for Maslow using Next.js, TypeScript, and Tailwind CSS. The platform is designed to facilitate and streamline the interview process with a focus on recruiter and candidate interactions, tracking, and analytics.',
-
-  longDescription:
-    'Maslow is a platform that supports recruitment processes with a focus on interview management, tracking candidate progress, and analyzing data to improve hiring decisions. The dashboard, built with **Next.js**, **TypeScript**, and **Tailwind CSS**, offers features like role-based access control, real-time data visualizations, candidate profiles, and analytics tools to help administrators track and optimize the recruitment workflow. It integrates customizable reporting, session tracking, and collaborative tools for efficient recruiter performance.',
-
-  tech: ['Next.js', 'TypeScript', 'Tailwind CSS', 'React', 'API Integrations'],
-  category: 'Next.js',
-  liveUrl: '', // Private project, URL not shared
-  githubUrl: '', // Not publicly available
-  featured: true,
-  image: '/projects/maslowhq-dashboard.png', // Use a screenshot or mockup of your dashboard
-
-  problem:
-    'The platform required a robust admin dashboard that could provide recruiters with real-time insights into candidate progress, interview status, analytics, and communication logs, without compromising security or data privacy.',
-
-  solution:
-    'Created a fully responsive admin dashboard with Next.js for dynamic rendering, TypeScript for type safety, and Tailwind CSS for responsive styling. Integrated features like candidate profile management, interview tracking, data visualization for performance, and role-based access control to ensure secure and smooth recruitment workflows.',
-
-  result:
-    'A polished, highly functional admin dashboard that enables seamless interaction with candidate data, interview progress, and analytics, ultimately improving hiring decision-making and operational efficiency.',
-
-  impact: [
-    'Real-time data updates with candidate tracking',
-    'Optimized for mobile and desktop with a mobile-first design',
-    'Improved recruitment processes through interactive charts and data visualization',
-    'Secure, role-based access control to protect sensitive recruitment data',
-  ],
-
-  features: [
-    'Real-time candidate tracking and interview status updates',
-    'Customizable dashboards with dynamic widgets',
-    'Data visualization with charts and performance metrics',
-    'User and role management for secure dashboard access',
-    'Search, filter, and sort capabilities for candidate profiles',
-    'Responsive UI built with Tailwind CSS',
-    'Seamless data fetching and updates using React Query or similar tools',
-  ],
-}
 ];
