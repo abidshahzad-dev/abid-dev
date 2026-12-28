@@ -5,6 +5,7 @@ import { ThemeProvider } from '@/components/layout/ThemeProvider';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { AssistantWidget } from '@/components/assistant/AssistantWidget';
+import { OfflineSupport } from '@/components/offline/OfflineSupport';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -107,6 +108,7 @@ export default function RootLayout({
           <main className="overflow-x-clip">{children}</main>
           <Footer />
           <AssistantWidget />
+          <OfflineSupport />
         </ThemeProvider>
       </body>
     </html>
