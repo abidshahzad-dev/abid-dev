@@ -191,7 +191,7 @@ export const projects: Project[] = [
     'Seamless data fetching and updates using React Query or similar tools',
   ],
 },
- {
+{
   slug: 'digitalvibez-us',
   title: 'Digital Vibez – Digital Marketing Agency',
   description:
@@ -732,7 +732,7 @@ export const projects: Project[] = [
   ],
 },
 {
-  slug: 'schweissmaschinen‑welding‑equipment',
+  slug: 'schweissmaschinen-welding-equipment',
   title: 'Schweißmaschinen – Welding Machines & Tools',
   description:
     'Developed a WordPress e‑commerce and informational site for Schweißmaschinen, an Austrian supplier of welding machines, tools, accessories, and technical equipment for industry and trade.',

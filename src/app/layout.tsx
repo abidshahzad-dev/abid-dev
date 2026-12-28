@@ -4,6 +4,7 @@ import './globals.css';
 import { ThemeProvider } from '@/components/layout/ThemeProvider';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
+import { AssistantWidget } from '@/components/assistant/AssistantWidget';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -103,8 +104,9 @@ export default function RootLayout({
       <body className={`${inter.variable} font-sans antialiased`}>
         <ThemeProvider>
           <Navbar />
-          <main>{children}</main>
+          <main className="overflow-x-clip">{children}</main>
           <Footer />
+          <AssistantWidget />
         </ThemeProvider>
       </body>
     </html>
