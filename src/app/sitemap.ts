@@ -1,5 +1,5 @@
 import { MetadataRoute } from 'next';
-import { projects } from '@/lib/data/projects';
+import { projects } from '../lib/data/projects'; // Not '@/': next.config.ts also loads this file.
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = 'https://abid-shahzad.vercel.app';

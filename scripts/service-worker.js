@@ -1,5 +1,5 @@
 /* The offline copy of the site. scripts/build-offline.mjs adds VERSION, PAGES, FILES and IMAGES above this line
-   and writes the result to public/sw.js after every build. */
+   and writes the result to public/sw.js during every build. */
 
 const CACHE = `site-${VERSION}`;
 
