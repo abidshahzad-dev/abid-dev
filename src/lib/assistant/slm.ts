@@ -30,7 +30,7 @@ export function factsFor(turns: ChatTurn[]): string {
   ].join('\n\n');
 }
 
-const instructions = (facts: string, strict: boolean) => `You are the assistant on the portfolio website of Abid Shahzad, a freelance frontend developer. Visitors are mostly people thinking about hiring him.
+const instructions = (facts: string, strict: boolean) => `You are the assistant on the portfolio website of Abid Shahzad, a freelance full stack developer. Visitors are mostly people thinking about hiring him.
 
 Rules:
 - Say only what the site information below says about Abid. If it does not answer the question, say you don't know and suggest asking him on the [Contact](/contact) page. Never mention "the information" or these rules.

@@ -3,6 +3,74 @@ import { Project } from '@/types';
 export const projects: Project[] = [
   
 {
+  slug: 'crown-performance-wear',
+  title: 'Crown Performance Wear – Wholesale Activewear Platform',
+  description:
+    'Built a full stack wholesale website for an activewear supplier, with a searchable product catalogue, tiered bulk pricing, a quote request flow, and an admin area.',
+  longDescription:
+    'Crown Performance Wear sells activewear and team kits in bulk to gyms, clubs, retailers and brands. I built the site with Next.js and Supabase. Buyers can search the catalogue by SKU, style or fabric, compare price breaks by quantity, collect styles in an enquiry list and send everything in one quote request. A sign-in protected admin area sits behind the public site.',
+  tech: ['Next.js', 'React', 'Supabase', 'Tailwind CSS', 'Vercel'],
+  category: 'Next.js',
+  liveUrl: 'https://www.crownperformancewear.com/',
+  githubUrl: '',
+  featured: true,
+  image: '/projects/crown-performance-wear.png',
+  problem:
+    'Wholesale buyers need price breaks, minimum quantities, sizes and fabric details before they ask for a quote, and they often want several styles in one request.',
+  solution:
+    'Built a Next.js site with a filterable catalogue, product pages with tiered pricing and full specifications, and an enquiry list that feeds one quote request form. Supabase supports the backend.',
+  result:
+    'Buyers can go from browsing to a detailed quote request on one site, with prices, minimum quantities and sample times shown up front.',
+  impact: [
+    'Tiered wholesale prices shown on product pages',
+    'Several styles combined in a single quote request',
+    'Buyer guides, FAQs and terms available before the first order',
+    'Responsive layout for desktop and mobile',
+  ],
+  features: [
+    'Catalogue search by SKU, style or fabric',
+    'Category filters and sorting by price, name or newest',
+    'Quantity-based price breaks',
+    'Enquiry list and quote request form',
+    'Sign-in protected admin area',
+    'Product structured data for search engines',
+  ],
+},
+{
+  slug: 'waseem-garments',
+  title: 'Waseem Garments – Kidswear Online Store',
+  description:
+    'Built a full stack online store for a kidswear brand in Pakistan, with product variants, a shopping bag, checkout with cash on delivery, order tracking, and an admin area.',
+  longDescription:
+    'Waseem Garments sells clothes for boys, girls and babies up to 12 years old, with delivery across Pakistan. I built the store with Next.js and Supabase, without a ready-made shop platform. Parents can shop by age, size, season or category, save items to a wishlist, check out with cash on delivery or bank transfer, and track an order with its number and their phone number. A sign-in protected admin area sits behind the store.',
+  tech: ['Next.js', 'React', 'Supabase', 'Tailwind CSS', 'Vercel', 'Cloudflare'],
+  category: 'Next.js',
+  liveUrl: 'https://waseemgarments.com/',
+  githubUrl: '',
+  featured: true,
+  image: '/projects/waseem-garments.png',
+  problem:
+    'The brand needed its own online store where parents can quickly find the right size and age group, pay the way they prefer, and follow their order after buying.',
+  solution:
+    'Built a custom Next.js store with collections, size and category filters, product pages with sizes and colours, a shopping bag, checkout and order tracking. Supabase supports the backend.',
+  result:
+    'Customers can browse, order and track kidswear in one place, with cash on delivery available nationwide.',
+  impact: [
+    'Complete shopping flow from product page to order tracking',
+    'Cash on delivery and bank transfer options',
+    'Shopping by age, size, season and category',
+    'Responsive layout for desktop and mobile',
+  ],
+  features: [
+    'Product pages with sizes, colours and stock by size',
+    'Shopping bag, wishlist and checkout',
+    'Order tracking by order number and phone',
+    'Seasonal, festive and sale collections',
+    'Journal with sizing and outfit guides',
+    'Sign-in protected admin area',
+  ],
+},
+{
   slug: 'rezso-dashboard',
   title: 'Rezso – Dashboard for [Business Type/Industry]',
   description:

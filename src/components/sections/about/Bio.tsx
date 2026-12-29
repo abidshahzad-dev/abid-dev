@@ -21,7 +21,7 @@ export function Bio() {
               <div className="w-56 h-56 rounded-3xl bg-gradient-to-br from-indigo-900/60 via-purple-900/40 to-slate-900/60 border border-white/10 glass flex items-center justify-center">
                 <div className="text-center">
                   <div className="text-6xl font-black gradient-text">AS</div>
-                  <div className="text-xs text-slate-500 mt-1 tracking-widest uppercase">Frontend Dev</div>
+                  <div className="text-xs text-slate-500 mt-1 tracking-widest uppercase">Full Stack Dev</div>
                 </div>
               </div>
               <div className="absolute -bottom-3 -right-3 glass px-3 py-1.5 rounded-lg border border-green-500/20">
@@ -79,7 +79,7 @@ export function Bio() {
 
             <div className="space-y-4 text-slate-600 dark:text-slate-400 leading-relaxed">
               <p>
-                I&apos;m <strong className="text-slate-900 dark:text-white font-semibold">Abid Shahzad</strong> — a frontend developer with 4.5+ years building production-grade applications for startups, agencies, and enterprise clients.
+                I&apos;m <strong className="text-slate-900 dark:text-white font-semibold">Abid Shahzad</strong> — a full stack developer with 4.5+ years building production-grade applications for startups, agencies, and enterprise clients.
                 I work in <strong className="text-slate-800 dark:text-slate-200">Next.js</strong>, <strong className="text-slate-800 dark:text-slate-200">React</strong>,{' '}
                 <strong className="text-slate-800 dark:text-slate-200">WordPress</strong>, and <strong className="text-slate-800 dark:text-slate-200">Drupal</strong>.
               </p>

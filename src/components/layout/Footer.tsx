@@ -34,7 +34,7 @@ export function Footer() {
               </span>
             </Link>
             <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed max-w-xs">
-              Frontend Developer specializing in Next.js, React, WordPress & Drupal. Building fast, beautiful web experiences.
+              Full Stack Developer specializing in Next.js, React, WordPress & Drupal. Building fast, beautiful web experiences.
             </p>
             <div className="flex gap-3 mt-4">
               {socialLinks.map(({ label, href, icon: Icon }) => (

@@ -48,8 +48,8 @@ const profileEntries: KnowledgeEntry[] = [
     title: 'About Abid',
     href: '/about',
     summary:
-      'Abid Shahzad is a frontend developer with 4.5+ years of experience in Next.js, React, WordPress and Drupal. He is based in Pakistan and works remotely with clients worldwide.',
-    text: 'Abid Shahzad is a frontend developer with 4.5+ years of experience building production applications for startups, agencies and enterprise clients. He works in Next.js, React, WordPress and Drupal, and has delivered 50+ projects. He is based in Pakistan and works remotely with clients worldwide.',
+      'Abid Shahzad is a full stack developer with 4.5+ years of experience in Next.js, React, WordPress and Drupal. He is based in Pakistan and works remotely with clients worldwide.',
+    text: 'Abid Shahzad is a full stack developer with 4.5+ years of experience building production applications for startups, agencies and enterprise clients. He works in Next.js, React, WordPress and Drupal, and has delivered 50+ projects. He is based in Pakistan and works remotely with clients worldwide.',
     keywords: ['who', 'years of experience', 'bio', 'background', 'location', 'based', 'live', 'country', 'yourself', 'cv', 'resume'],
   },
   {

@@ -31,7 +31,7 @@ export function ServicesGrid() {
           badge="What I Offer"
           title="Services I "
           highlight="Provide"
-          description="End-to-end frontend development services — from design to deployment. I help businesses build fast, beautiful, and maintainable web products."
+          description="End-to-end full stack development services — from design to deployment. I help businesses build fast, beautiful, and maintainable web products."
         />
 
         <div className="mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
