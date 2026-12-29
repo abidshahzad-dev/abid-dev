@@ -26,8 +26,10 @@ export const skills: SkillCategory[] = [
     ],
   },
   {
-    category: 'Tools & DevOps',
+    category: 'Backend & Tooling',
     skills: [
+      { name: 'Node.js', level: 75 },
+      { name: 'Supabase', level: 75 },
       { name: 'Git / GitHub', level: 92 },
       { name: 'Vercel', level: 88 },
       { name: 'VS Code / Figma', level: 90 },
@@ -47,4 +49,5 @@ export const techStackBadges = [
   { name: 'Drupal', color: '#0678BE' },
   // { name: 'Framer Motion', color: '#FF0050' },
   { name: 'Node.js', color: '#8CC84B' },
+  { name: 'Supabase', color: '#3ECF8E' },
 ];

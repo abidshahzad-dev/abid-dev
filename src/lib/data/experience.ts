@@ -3,11 +3,11 @@ import { Experience } from '@/types';
 export const experiences: Experience[] = [
 {
   id: 'exp-jinnbyte',
-  role: 'Front-End Developer',
+  role: 'Full Stack Developer',
   company: 'Jinnbyte Private Limited',
   period: '2022 — Present',
   description:
-    'I have been working as a front-end developer at Jinnbyte Private Limited since 2022. In this role, I focus on creating modern, responsive, and high-performance web applications using cutting-edge technologies, including **WordPress**, **Drupal**, and popular WordPress page builders such as **Elementor**, **Elementor Pro**, **WPBakery**, and **Bricks Builder**. I collaborate with design and back-end teams to ensure seamless user experiences, efficient performance, and scalable solutions.',
+    'I have been working at Jinnbyte Private Limited since 2022 and am now a full stack developer. In this role, I focus on creating modern, responsive, and high-performance web applications using cutting-edge technologies, including **WordPress**, **Drupal**, and popular WordPress page builders such as **Elementor**, **Elementor Pro**, **WPBakery**, and **Bricks Builder**. I collaborate with design and back-end teams to ensure seamless user experiences, efficient performance, and scalable solutions.',
   achievements: [
     'Developed responsive web applications using **Next.js**, **TypeScript**, and **Tailwind CSS**, focusing on performance and user experience',
     'Worked with **WordPress** and **Drupal** for content management and created custom themes and plugins to extend functionality',

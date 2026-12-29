@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# offline copy, made by npm run build
+/public/sw.js
+/public/offline/

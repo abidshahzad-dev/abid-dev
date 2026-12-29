@@ -80,7 +80,7 @@ export function Hero() {
           variants={itemVariants}
           className="text-lg sm:text-xl text-slate-600 dark:text-slate-400 max-w-2xl mx-auto mb-4 leading-relaxed"
         >
-          Senior frontend developer helping startups and agencies ship faster,
+          Senior full stack developer helping startups and agencies ship faster,
           rank higher, and convert more — with{' '}
           <span className="text-indigo-500 font-semibold">Next.js</span>,{' '}
           <span className="text-purple-500 font-semibold">React</span>, and{' '}

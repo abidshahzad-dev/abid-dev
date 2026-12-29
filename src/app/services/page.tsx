@@ -7,7 +7,7 @@ import { ArrowRight } from 'lucide-react';
 export const metadata: Metadata = {
   title: 'Services',
   description:
-    'Frontend development services by Abid Shahzad — WordPress, React/Next.js, Dashboard UI, Drupal, and website optimization.',
+    'Full stack development services by Abid Shahzad — WordPress, React/Next.js, Dashboard UI, Drupal, and website optimization.',
 };
 
 export default function ServicesPage() {

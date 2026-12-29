@@ -6,7 +6,7 @@ import { Mail, Clock, MapPin } from 'lucide-react';
 export const metadata: Metadata = {
   title: 'Contact',
   description:
-    "Get in touch with Abid Shahzad for frontend development projects, freelance work, or collaborations.",
+    "Get in touch with Abid Shahzad for full stack development projects, freelance work, or collaborations.",
 };
 
 export default function ContactPage() {

@@ -68,7 +68,7 @@ export function QuickAbout() {
               <span className="gradient-text">I fix problems.</span>
             </h2>
             <p className="text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
-              I&apos;m <strong className="text-slate-900 dark:text-white font-semibold">Abid Shahzad</strong> — a frontend developer with 4.5+ years
+              I&apos;m <strong className="text-slate-900 dark:text-white font-semibold">Abid Shahzad</strong> — a full stack developer with 4.5+ years
               solving real business problems with Next.js, React, and WordPress. I work with startups
               and agencies that need code shipped on time, with zero hand-holding.
             </p>
