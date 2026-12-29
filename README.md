@@ -68,4 +68,4 @@ Run the tests with `npm test`.
 
 ## Offline copy
 
-`npm run build` also writes `public/sw.js`, which saves the whole site on a visitor's device after a first visit. See `scripts/build-offline.mjs` and `scripts/service-worker.js`.
+`npm run build` also writes `public/sw.js`, which saves the whole site on a visitor's device after a first visit. It saves every page in the sitemap. See `next.config.ts`, `scripts/build-offline.mjs` and `scripts/service-worker.js`.
