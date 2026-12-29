@@ -37,18 +37,35 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 
 ## Site assistant
 
-The chat button on every page answers questions about services, prices, projects and experience.
+The chat button on every page answers visitors' questions with a small language model (SLM): IBM Granite 4.0 Micro, 3 billion parameters, open under Apache 2.0, run by Cloudflare Workers AI.
 
-- **Instant answers** (default) are found in the site's own content, `src/lib/data`, and need no download.
-- **AI answers** are optional. When a visitor turns them on, a small language model (SmolLM2-360M-Instruct, 270–390 MB) is downloaded from Hugging Face and runs in their browser. Questions are not sent to a server and no API key is needed.
+1. The browser sends the question and the recent messages to `/api/chat`.
+2. A search over the site's content picks the few parts that fit the question.
+3. The model writes an answer from those parts only.
+4. The answer is checked: a price, percentage, time or address that is not on the site, or an answer that speaks as if it were Abid, is written once more, and never shown if it fails again.
 
-Prices and contact details never go through the model. A model reply that speaks in the first person, or says things that are not on the page it was given, is dropped and the instant answer is shown instead.
+Without a key, without internet, or when the free limit is used up, the chat shows a quick answer found by the search instead.
 
-| File in `src/lib/assistant` | What it does |
+### Setup
+
+Set these on the server only: in Vercel under **Settings → Environment Variables** (then redeploy), and in `.env.local` for local work. Never put them in a `NEXT_PUBLIC_` variable.
+
+| Variable | Value |
 | --- | --- |
-| `knowledge.ts` | Collects the site content. Profile and contact facts are written here: keep them in step with the About and Contact pages. |
-| `search.ts`, `answer.ts` | Finds the right content and writes the instant answer |
-| `prompt.ts` | The prompt, and the check on what the model writes |
-| `model.worker.ts`, `model-protocol.ts` | Runs the model; `MODEL_ID` picks which one |
+| `CLOUDFLARE_ACCOUNT_ID` | Shown in the Cloudflare dashboard under Workers AI |
+| `CLOUDFLARE_API_TOKEN` | A Workers AI API token (Workers AI Read and Edit) |
+
+### Files
+
+| File | What it does |
+| --- | --- |
+| `src/app/api/chat/route.ts` | Checks the request and limits how often one visitor can ask |
+| `src/lib/assistant/slm.ts` | The small model: what it is given, its rules, and the check on its answers |
+| `src/lib/assistant/knowledge.ts` | Collects the site content. Profile and contact facts are written here: keep them in step with the About and Contact pages |
+| `src/lib/assistant/answer.ts`, `search.ts` | The search and the quick answers |
 
 Run the tests with `npm test`.
+
+## Offline copy
+
+`npm run build` also writes `public/sw.js`, which saves the whole site on a visitor's device after a first visit. See `scripts/build-offline.mjs` and `scripts/service-worker.js`.

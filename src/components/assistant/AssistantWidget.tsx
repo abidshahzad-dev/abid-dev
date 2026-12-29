@@ -10,7 +10,7 @@ const AssistantPanel = dynamic(() => import('./AssistantPanel').then((module) =>
 
 export function AssistantWidget() {
   const [open, setOpen] = useState(false);
-  // Once opened the panel stays mounted, so the conversation and a loaded model survive closing it.
+  // Once opened the panel stays mounted, so the conversation survives closing it.
   const [opened, setOpened] = useState(false);
   const launcher = useRef<HTMLButtonElement>(null);
 

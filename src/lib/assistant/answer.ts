@@ -9,7 +9,7 @@ export interface AssistantLink {
 export interface InstantAnswer {
   text: string;
   links: AssistantLink[];
-  /** Site content the model may use to write a fuller answer; empty when the text above is final. */
+  /** The pages a searched answer came from; empty for a fixed answer. */
   context: KnowledgeEntry[];
 }
 
@@ -84,7 +84,7 @@ function projectsAnswer(question: string): InstantAnswer | null {
   return final(`${heading}\n${listed.map((entry) => `• ${entry.title}`).join('\n')}`, [...listed.map(linkTo), { label: 'All projects', href: '/projects' }]);
 }
 
-/** The answer built only from site content: instant, and complete without the model. */
+/** The backup answer, built only from site content: used without internet or when the live assistant is not available. */
 export function answerFromSite(question: string): InstantAnswer {
   if (GREETING.test(question)) return final("Hi! I'm the assistant on Abid's site. Ask me about his services, prices, projects or experience.");
   if (THANKS.test(question)) return final('Happy to help. Ask me anything else about Abid’s work.');

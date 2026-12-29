@@ -19,13 +19,8 @@ const listFiles = async (folder) =>
 const { routes } = JSON.parse(await readFile('.next/prerender-manifest.json', 'utf8'));
 const pages = Object.keys(routes).filter((route) => !route.startsWith('/_') && !/\.\w+$/.test(route));
 
-// Build files, except the AI model's code (about 27 MB): that is saved only when a visitor turns AI answers on.
-const files = [];
-for (const file of await listFiles('.next/static')) {
-  if (!/\.(js|css|woff2)$/.test(file)) continue;
-  if (file.endsWith('.js') && /onnxruntime|transformers-cache/.test(await readFile(`.next/static/${file}`, 'utf8'))) continue;
-  files.push(`/_next/static/${file}`);
-}
+// Build files: scripts, styles and fonts.
+const files = (await listFiles('.next/static')).filter((file) => /\.(js|css|woff2)$/.test(file)).map((file) => `/_next/static/${file}`);
 files.push('/favicon.ico');
 
 // Small copies of the screenshots: the originals are over 11 MB together.

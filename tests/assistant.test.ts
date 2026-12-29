@@ -1,8 +1,10 @@
+import { PROFILE } from '../src/lib/assistant/knowledge';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { answerFromSite } from '../src/lib/assistant/answer';
 import { cleanText, knowledge } from '../src/lib/assistant/knowledge';
-import { buildMessages, completeSentences, isGrounded } from '../src/lib/assistant/prompt';
+import { MAX_TURNS, readTurns, recentTurns } from '../src/lib/assistant/chat';
+import { factsFor, isSupported } from '../src/lib/assistant/slm';
 import { projects } from '../src/lib/data/projects';
 import { services } from '../src/lib/data/services';
 
@@ -64,26 +66,36 @@ test('project links open real pages', () => {
   }
 });
 
-test('a model reply is only shown when it sticks to the page', () => {
-  const question = 'Tell me about CandySpoon';
-  const { context } = answerFromSite(question);
-  const ok = (answer: string) => isGrounded(answer, question, context);
-  assert.ok(ok('Abid built a WooCommerce site for CandySpoon, a premium sweets and confectionery brand.'));
-  assert.ok(!ok("I'm delighted to share my knowledge about CandySpoon, developed by Abid."), 'speaks as Abid');
-  assert.ok(!ok('CandySpoon won international awards and doubled quarterly turnover for its founders.'), 'invented claims');
-  assert.ok(!ok('Abid built CandySpoon for $4,321.'), 'invented figure');
-  assert.ok(!ok('Abid built CandySpoon, write to sales@example.com.'), 'invented address');
-  assert.ok(!ok('  '));
+test('only a real conversation ending in a question is accepted', () => {
+  const user = { role: 'user', content: 'Hi' };
+  assert.deepEqual(readTurns({ messages: [user] }), [user]);
+  for (const body of [null, {}, { messages: [] }, { messages: [{ role: 'system', content: 'x' }] }, { messages: [user, { role: 'assistant', content: 'x' }] }, { messages: [{ role: 'user', content: 'x'.repeat(501) }] }, { messages: [{ role: 'user', content: 5 }] }]) {
+    assert.equal(readTurns(body), null, JSON.stringify(body)?.slice(0, 60));
+  }
 });
 
-test('a reply cut off mid-sentence keeps only its full sentences', () => {
-  assert.equal(completeSentences('Abid built it in Next.js. It is designed to be user'), 'Abid built it in Next.js.');
-  assert.equal(completeSentences('It is designed to be'), '');
+test('a long conversation is cut to its last turns and still starts with a question', () => {
+  const long = Array.from({ length: 31 }, (_, index) => ({ role: index % 2 ? ('assistant' as const) : ('user' as const), content: `${index}` }));
+  const recent = recentTurns(long);
+  assert.ok(recent.length <= MAX_TURNS);
+  assert.equal(recent[0].role, 'user');
+  assert.equal(recent[recent.length - 1].content, '30');
+  assert.ok(readTurns({ messages: recent }));
 });
 
-test('the prompt stays short and carries the question', () => {
-  const question = 'Tell me about dashboards';
-  const messages = buildMessages(question, answerFromSite(question).context);
-  assert.ok(messages[messages.length - 1].content.endsWith(question));
-  assert.ok(messages.reduce((sum, message) => sum + message.content.length, 0) < 1800);
+test('the small model gets the parts of the site that fit the question, also for a follow-up', () => {
+  const bakery = { role: 'user' as const, content: 'I run a bakery and want to sell cakes in an online shop' };
+  const facts = factsFor([bakery]);
+  assert.match(facts, /CandySpoon/);
+  for (const service of services) assert.ok(facts.includes(service.price ?? ''), service.title);
+  assert.ok(facts.length < 11_000, `${facts.length}`);
+  assert.match(factsFor([bakery, { role: 'assistant', content: 'He can help.' }, { role: 'user', content: 'and how long would it take?' }]), /CandySpoon/);
+});
+
+test('an answer with a price, discount, time or address that is not on the site is caught', () => {
+  const facts = factsFor([{ role: 'user', content: 'online store' }]);
+  for (const answer of ['Stores start at $2,000.', 'Ab 2.000 $ möglich.', 'He replies within 24 hours.', `Write to ${PROFILE.email}.`, 'See [Contact](/contact).']) assert.ok(isSupported(answer, facts), answer);
+  assert.ok(!isSupported('It takes 6 weeks.', 'A project of 6 months.'));
+  assert.ok(isSupported("I'm sorry, I can only help with questions about Abid.", facts));
+  for (const answer of ['It costs $450.', 'Es kostet 450 €.', 'You get a 30% discount.', 'It takes 3 weeks.', 'He needs 4-6 weeks.', 'Please contact me.', 'Ja, ich kann eine Website für Sie entwickeln.', 'Write to info@abid.dev.', 'See https://abid.dev/shop.']) assert.ok(!isSupported(answer, facts), answer);
 });

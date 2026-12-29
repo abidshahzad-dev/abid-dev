@@ -11,7 +11,7 @@ export interface KnowledgeEntry {
   kind: EntryKind;
   title: string;
   href: string;
-  /** Short text shown as the instant answer. */
+  /** Short text shown in a backup answer. */
   summary: string;
   /** Longer text used for searching and given to the model. */
   text: string;

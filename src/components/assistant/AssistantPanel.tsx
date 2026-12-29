@@ -2,35 +2,32 @@
 
 import { type FormEvent, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { ArrowUp, Sparkles, X } from 'lucide-react';
+import { ArrowUp, X } from 'lucide-react';
 import { answerFromSite, type AssistantLink, SUGGESTIONS } from '@/lib/assistant/answer';
-import { DOWNLOAD_NOTE } from '@/lib/assistant/model-protocol';
-import { buildMessages, completeSentences, isGrounded } from '@/lib/assistant/prompt';
-import { useModel } from '@/lib/assistant/use-model';
+import { askServer } from '@/lib/assistant/ask';
+import { MAX_QUESTION } from '@/lib/assistant/chat';
 import { cn } from '@/lib/utils';
+import { AnswerText } from './AnswerText';
 
 interface Message {
   id: number;
   from: 'visitor' | 'assistant';
   text: string;
   links?: AssistantLink[];
-  /** Written by the model rather than taken from the site as it is. */
-  written?: boolean;
+  /** The site's own text, shown when a live answer could not be had. */
+  saved?: boolean;
 }
 
 const WELCOME: Message = {
   id: 0,
   from: 'assistant',
-  text: "Hi! I can answer questions about Abid's services, prices, projects and experience.",
+  text: "Hi! Ask me about Abid's work, or tell me about your project and I'll say how he can help.",
 };
-
-const MAX_QUESTION = 300;
 
 export function AssistantPanel({ open, onClose }: { open: boolean; onClose: () => void }) {
   const [messages, setMessages] = useState<Message[]>([WELCOME]);
   const [question, setQuestion] = useState('');
   const [busy, setBusy] = useState(false);
-  const model = useModel();
   const input = useRef<HTMLInputElement>(null);
   const log = useRef<HTMLDivElement>(null);
   const nextId = useRef(1);
@@ -43,24 +40,24 @@ export function AssistantPanel({ open, onClose }: { open: boolean; onClose: () =
     log.current?.scrollTo({ top: log.current.scrollHeight });
   }, [messages, busy, open]);
 
-  const add = (message: Omit<Message, 'id'>) => setMessages((current) => [...current, { ...message, id: nextId.current++ }]);
-
   const send = async (raw: string) => {
     const text = raw.trim().slice(0, MAX_QUESTION);
     if (!text || busy) return;
+    const asked: Message = { id: nextId.current++, from: 'visitor', text };
+    const answerId = nextId.current++;
+    const show = (answer: Omit<Message, 'id' | 'from'>) =>
+      setMessages((current) => [...current.filter((message) => message.id !== answerId), { ...answer, id: answerId, from: 'assistant' }]);
+    const conversation = [...messages.filter((message) => message !== WELCOME), asked];
     setQuestion('');
-    add({ from: 'visitor', text });
-    const instant = answerFromSite(text);
-    if (model.state.status === 'ready' && instant.context.length) {
-      setBusy(true);
-      const written = completeSentences((await model.ask(buildMessages(text, instant.context))) ?? '');
-      setBusy(false);
-      if (isGrounded(written, text, instant.context)) {
-        add({ from: 'assistant', text: written, links: instant.links.slice(0, 1), written: true });
-        return;
-      }
+    setMessages((current) => [...current, asked]);
+    setBusy(true);
+    try {
+      await askServer(conversation.map((message) => ({ role: message.from === 'visitor' ? 'user' : 'assistant', content: message.text })), (answer) => show({ text: answer }));
+    } catch {
+      const { text: savedText, links } = answerFromSite(text);
+      show({ text: savedText, links, saved: true });
     }
-    add({ from: 'assistant', text: instant.text, links: instant.links });
+    setBusy(false);
   };
 
   const submit = (event: FormEvent) => {
@@ -92,7 +89,7 @@ export function AssistantPanel({ open, onClose }: { open: boolean; onClose: () =
         </button>
       </header>
 
-      <div ref={log} role="log" aria-live="polite" className="flex-1 overflow-y-auto overscroll-contain px-4 py-4 space-y-4">
+      <div ref={log} role="log" aria-live="polite" aria-busy={busy} className="flex-1 overflow-y-auto overscroll-contain px-4 py-4 space-y-4">
         {messages.map((message) => (
           <div key={message.id} className={cn('flex flex-col', message.from === 'visitor' ? 'items-end' : 'items-start')}>
             <p
@@ -103,9 +100,9 @@ export function AssistantPanel({ open, onClose }: { open: boolean; onClose: () =
                   : 'bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-200 rounded-bl-md'
               )}
             >
-              {message.text}
+              {message.from === 'assistant' ? <AnswerText text={message.text} /> : message.text}
             </p>
-            {message.written && <span className="mt-1 text-xs text-slate-500 dark:text-slate-400">Written by AI, so check the page for details</span>}
+            {message.saved && <span className="mt-1 text-xs text-slate-500 dark:text-slate-400">Quick answer from the site. Live answers aren&apos;t available</span>}
             {!!message.links?.length && (
               <div className="flex flex-wrap gap-x-3 gap-y-1 mt-1.5">
                 {message.links.map((link) => (
@@ -131,36 +128,10 @@ export function AssistantPanel({ open, onClose }: { open: boolean; onClose: () =
             ))}
           </div>
         )}
-        {busy && <p className="text-sm text-slate-500 dark:text-slate-400 motion-safe:animate-pulse">Writing an answer…</p>}
+        {busy && messages[messages.length - 1].from === 'visitor' && <p className="text-sm text-slate-500 dark:text-slate-400 motion-safe:animate-pulse">Writing an answer…</p>}
       </div>
 
-      <div className="px-4 pt-2 text-xs text-slate-500 dark:text-slate-400">
-        {(model.state.status === 'off' || model.state.status === 'failed') && (
-          <button type="button" onClick={model.start} className="flex items-center gap-1.5 py-1 text-left hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
-            <Sparkles className="w-3.5 h-3.5 shrink-0" aria-hidden />
-            {model.state.status === 'off' ? `Turn on AI answers (downloads ${DOWNLOAD_NOTE})` : "AI answers couldn't start on this device. Try again"}
-          </button>
-        )}
-        {model.state.status === 'loading' && (
-          <div className="flex items-center gap-2 py-1">
-            <progress value={model.state.percent} max={100} aria-label="AI model download" className="flex-1 h-1.5 appearance-none rounded-full overflow-hidden bg-slate-200 dark:bg-white/10 [&::-webkit-progress-bar]:bg-transparent [&::-webkit-progress-value]:bg-indigo-500 [&::-moz-progress-bar]:bg-indigo-500" />
-            <span className="tabular-nums">{model.state.percent < 100 ? `${model.state.percent}%` : 'Starting…'}</span>
-            <button type="button" onClick={model.turnOff} className="underline-offset-2 hover:underline">
-              Cancel
-            </button>
-          </div>
-        )}
-        {model.state.status === 'ready' && (
-          <div className="flex items-center justify-between gap-2 py-1">
-            <span>AI answers are on and run on your device</span>
-            <button type="button" onClick={model.turnOff} className="underline-offset-2 hover:underline">
-              Turn off
-            </button>
-          </div>
-        )}
-      </div>
-
-      <form onSubmit={submit} className="flex items-center gap-2 p-3">
+      <form onSubmit={submit} className="flex items-center gap-2 px-3 pt-3 pb-2">
         <input
           ref={input}
           value={question}
@@ -180,6 +151,7 @@ export function AssistantPanel({ open, onClose }: { open: boolean; onClose: () =
           <ArrowUp className="w-5 h-5" />
         </button>
       </form>
+      <p className="px-4 pb-3 text-xs text-slate-500 dark:text-slate-400">Answers are written by a small AI model (IBM Granite) and can be wrong. Don&apos;t share private details.</p>
     </section>
   );
 }
